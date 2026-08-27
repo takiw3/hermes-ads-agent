@@ -127,6 +127,22 @@ hermes profile install github.com/takiw3/hermes-ads-agent --alias --yes
 Only use `--yes` for a repository you have already reviewed. It is not the
 default for a reason: it skips the step where you see what you are installing.
 
+### Pinning to a release
+
+Hermes 0.20.6 cannot pin an install to a tag. Its installer documents a
+`#<ref>` suffix, but the code does not implement one — the bare shorthand
+pattern rejects a fragment, and the clone never passes a ref to git. Both
+`github.com/takiw3/hermes-ads-agent#v1.0.0` and the `https://` equivalent
+fail.
+
+If you need a pinned install, clone at the tag and install from the directory,
+which is supported:
+
+```bash
+git clone --branch v1.0.0 https://github.com/takiw3/hermes-ads-agent.git
+hermes profile install ./hermes-ads-agent --alias
+```
+
 ### What installation changes
 
 - Copies the profile's instructions, skills, schemas, templates, and reference

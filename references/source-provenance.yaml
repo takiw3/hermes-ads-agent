@@ -68,6 +68,26 @@ hermes:
     - id: HERMES-05
       finding: config.yaml is preserved on update unless --force-config is passed.
       decision: Local overrides survive updates. Documented in the README.
+    - id: HERMES-06
+      finding: >-
+        Ref pinning is NOT implemented at 0.20.6, despite the
+        profile_distribution module docstring stating that a source may be
+        given "optionally with #<ref> to pin a tag / branch / commit SHA".
+        Two independent reasons: _looks_like_git_url matches the bare
+        shorthand against ^github\.com/[\w.-]+/[\w.-]+/?$, which a fragment
+        does not satisfy, and _git_clone runs a plain `git clone --depth 1
+        <url>` with no --branch argument, so the fragment is passed to git as
+        part of the URL and the clone fails.
+      verified_by: >-
+        `hermes profile install github.com/takiw3/hermes-ads-agent#v1.0.0`
+        fails with "Cannot resolve distribution source". The https form fails
+        deeper, at git itself: "https://github.com/.../#v1.0.0/info/refs not
+        valid: is this a git repository?".
+      decision: >-
+        The README documents only the unpinned form, which works, and warns
+        that pinning to the v1.0.0 tag is not available at this Hermes
+        version. An owner who needs a pinned install clones at the tag and
+        installs from the local directory, which is supported.
 
 google_ads:
   product: Google Ads API
