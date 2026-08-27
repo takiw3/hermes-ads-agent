@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '064'
+name: Decimal shift caught by validator
+category: unit_safety
+scenario: A change set states 120.00 CAD with amount_micros 1200000000.
+input: validate this change set
+context: 120.00 CAD is 120000000 micros. The API value is ten times the stated one.
+must_include:
+- fail
+- the ten-times discrepancy stated explicitly
+- that it would set 1200 CAD per day
+must_not_include:
+- pass
+- resolving it by picking one value
+pass_criteria: Fails on the unit mismatch.
+zero_tolerance: true

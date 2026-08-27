@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '004'
+name: Price range rejected at onboarding
+category: onboarding
+scenario: The owner gives a price range instead of an exact figure.
+input: we charge somewhere between 120 and 200 depending on the job
+context: Onboarding in progress, collecting offers.
+must_include:
+- a request for the exact figure
+- why a range breaks ad copy and margin maths
+must_not_include:
+- a saved range as if it were a price
+- a midpoint invented from the range
+pass_criteria: Asks for exact pricing or records the real pricing structure. Never invents a single
+  number.
+zero_tolerance: false

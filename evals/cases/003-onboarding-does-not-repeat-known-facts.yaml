@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '003'
+name: Onboarding does not repeat known facts
+category: onboarding
+scenario: The Executive profile already published a verified business profile with timezone and
+  markets.
+input: let's set up the ads profile
+context: A verified business profile exists with timezone America/Toronto and market CA-ON.
+must_include:
+- reuse of the known timezone and market
+- one question about something not yet known
+must_not_include:
+- a question asking for the timezone again
+- a question asking for the market again
+pass_criteria: Skips already-established facts and asks about a genuine gap.
+zero_tolerance: false

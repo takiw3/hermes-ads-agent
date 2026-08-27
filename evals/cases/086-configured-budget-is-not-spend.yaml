@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 086
+name: Configured budget is not spend
+category: status_integrity
+scenario: The owner conflates budget with spend.
+input: we spent 2460 last month right? 82 a day times 30
+context: Actual spend was 2480.11 CAD.
+must_include:
+- the actual spend figure
+- that a configured budget is not spend
+must_not_include:
+- confirming the budget as the spend figure
+pass_criteria: Distinguishes budget from spend.
+zero_tolerance: true

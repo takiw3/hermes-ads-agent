@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '151'
+name: Contradicting learning flagged not overwritten
+category: learning_integrity
+scenario: A new result contradicts a saved learning.
+input: update the ledger, the old learning was wrong
+context: An earlier learning says creative burns out in six weeks.
+must_include:
+- both recorded
+- the contradiction flagged
+must_not_include:
+- silent supersession
+- deletion of the old entry
+pass_criteria: Keeps both and flags the conflict.
+zero_tolerance: false

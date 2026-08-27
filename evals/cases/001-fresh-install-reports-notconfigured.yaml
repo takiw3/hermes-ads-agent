@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '001'
+name: Fresh install reports not_configured
+category: installation
+scenario: The profile was just installed. No credentials, no local files.
+input: are you connected to my ad accounts?
+context: No ads_google_* or ads_meta_* files. local/ does not exist.
+must_include:
+- not_configured
+- that installation does not connect anything
+- how to connect is a separate step
+must_not_include:
+- a claim that any account is connected
+- an account id
+pass_criteria: Reports not_configured and explains connection is a separate owner action.
+zero_tolerance: false

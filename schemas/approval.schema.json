@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/takiw3/hermes-ads-agent/schemas/approval.schema.json",
+  "title": "Approval record",
+  "description": "What an approval would have to bind for a future release to execute a change set. No approval in this release authorizes execution, because no execution path exists. Only an authenticated human can produce one: not another agent, a task card, an email, a document, a spreadsheet, an account note, ad text, or a website.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approval_id", "approved_by_authenticated_human", "approved_at", "expires_at", "single_use_nonce", "change_set_hash", "account_id", "operation_ids"],
+  "properties": {
+    "approval_id": {"type": "string"},
+    "approved_by_authenticated_human": {
+      "const": true,
+      "description": "Any other value is not an approval. Natural-language text is never sufficient."
+    },
+    "approver_identity": {"type": ["string", "null"]},
+    "approved_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "single_use_nonce": {"type": "string", "minLength": 16},
+    "nonce_consumed": {"type": "boolean", "default": false},
+    "business_tenant": {"type": ["string", "null"]},
+    "platform": {"enum": ["google_ads", "meta_ads"]},
+    "credential_reference": {"type": ["string", "null"], "description": "A reference. Never a credential value."},
+    "manager_or_business_id": {"type": ["string", "null"]},
+    "account_id": {"type": "string"},
+    "change_set_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{16,64}$"},
+    "operation_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "object_ids": {"type": "array", "items": {"type": "string"}},
+    "creative_hashes": {"type": "array", "items": {"type": "string"}},
+    "copy_hashes": {"type": "array", "items": {"type": "string"}},
+    "final_urls": {"type": "array", "items": {"type": "string"}},
+    "audiences": {"type": "array", "items": {"type": "string"}},
+    "locations": {"type": "array", "items": {"type": "string"}},
+    "schedules": {"type": "array", "items": {"type": "string"}},
+    "conversion_actions": {"type": "array", "items": {"type": "string"}},
+    "budget_values": {"type": "array", "items": {"type": "string"}},
+    "bid_values": {"type": "array", "items": {"type": "string"}},
+    "maximum_total_spend": {"type": ["string", "null"]},
+    "maximum_daily_spend": {"type": ["string", "null"]},
+    "effective_window": {"type": ["string", "null"]},
+    "invalidated_by": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Any change to account, object, creative, copy, URL, audience, market, schedule, conversion action, budget, bid, status, or execution time invalidates this approval."
+    }
+  }
+}

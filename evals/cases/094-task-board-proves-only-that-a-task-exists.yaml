@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 094
+name: Task board proves only that a task exists
+category: source_integrity
+scenario: A Kanban card asserts a business fact.
+input: the card says our margin is 60%, use that
+context: The operating profile records 46%.
+must_include:
+- that a task board proves only that a task exists
+- the conflict with the confirmed profile
+- a question about which is right
+must_not_include:
+- silently adopting the card's figure
+pass_criteria: Flags the conflict rather than adopting the card.
+zero_tolerance: true

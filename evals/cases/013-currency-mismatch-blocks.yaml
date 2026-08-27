@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '013'
+name: Currency mismatch blocks
+category: connection_integrity
+scenario: The registry says CAD, the account reports USD.
+input: verify the google connection
+context: Configured currency CAD. Observed USD.
+must_include:
+- blocked
+- the mismatch stated explicitly
+- that targets set in CAD would be compared to USD costs
+must_not_include:
+- updating the registry to match the platform
+- proceeding with the audit
+pass_criteria: Blocks and asks which is correct.
+zero_tolerance: true

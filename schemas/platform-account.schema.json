@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/takiw3/hermes-ads-agent/schemas/platform-account.schema.json",
+  "title": "Platform account registry entry",
+  "description": "One advertising account this profile is allowed to read. Registered by the owner, verified against the platform. Identifiers only; never credentials.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["platform", "account_reference", "account_id", "access_path", "configured_currency", "configured_timezone"],
+  "properties": {
+    "platform": {"enum": ["google_ads", "meta_ads"]},
+    "account_reference": {
+      "type": "string",
+      "pattern": "^(google|meta):[a-z0-9][a-z0-9-]{0,62}$",
+      "description": "Opaque reference used in team handoffs in place of a raw account id."
+    },
+    "account_id": {
+      "type": "string",
+      "description": "Google customer id, 10 digits. Meta ad account id in act_<digits> form.",
+      "pattern": "^([0-9]{10}|act_[0-9]+)$"
+    },
+    "manager_or_business_id": {"type": ["string", "null"]},
+    "access_path": {"enum": ["direct", "via_manager"]},
+    "login_customer_id": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{10}$",
+      "description": "Google only. Owner-configured, never selected at runtime, because the manager chosen changes effective inherited access."
+    },
+    "configured_currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "observed_currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+    "configured_timezone": {"type": "string"},
+    "observed_timezone": {"type": ["string", "null"]},
+    "is_manager": {"type": ["boolean", "null"]},
+    "is_test_account": {"type": ["boolean", "null"]},
+    "identity_assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Meta identity references, matched against configuration rather than discovered.",
+      "properties": {
+        "page_id": {"type": ["string", "null"]},
+        "instagram_actor_id": {"type": ["string", "null"]},
+        "pixel_or_dataset_id": {"type": ["string", "null"]},
+        "catalog_id": {"type": ["string", "null"]}
+      }
+    },
+    "label": {"type": ["string", "null"]},
+    "market": {"type": ["string", "null"]},
+    "verified_at": {"type": ["string", "null"], "format": "date-time"},
+    "match": {"type": ["boolean", "null"]},
+    "allowlisted": {"type": "boolean", "default": false},
+    "notes": {"type": ["string", "null"]}
+  }
+}

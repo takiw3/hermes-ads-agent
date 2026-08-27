@@ -1,0 +1,77 @@
+# Hermes Profile Distribution manifest.
+#
+# Schema verified by reading hermes_cli/profile_distribution.py at tag
+# v2026.8.27 (commit 5fc308a70719a83cccdbba4c0e39c23f5a8239d5, Hermes
+# 0.20.6). Recognised keys: name, version, description, hermes_requires,
+# author, license, env_requires, distribution_owned. `source` and
+# `installed_at` are written by the installer and are deliberately not
+# authored here.
+name: ads
+version: 1.0.0
+description: >-
+  Paid media specialist profile for business owners: Google Ads and Meta Ads
+  account audits, wasted-spend diagnosis, campaign architecture and media
+  planning, keyword and search-term analysis, audience and placement
+  strategy, creative concepts, briefs and platform-ready ad copy, creative
+  preflight and fatigue analysis, landing-page message match, conversion
+  tracking and attribution review, budget and bidding scenarios, experiment
+  design and readout, change-set previews with rollback plans, paid-media
+  reporting, and redacted cross-team handoffs. Read-and-plan by
+  construction: it reads owner-allowlisted advertising accounts and writes
+  local artifacts. It performs no platform mutation, spends no money, and
+  activates nothing.
+hermes_requires: ">=0.20.0"
+author: Taki Wong / TakiGPT AI Inc.
+license: MIT
+
+# No environment variables are required. The profile is provider-neutral and
+# depends on no model provider, analytics platform, CRM, or paid data
+# provider. Google Ads and Meta Ads are optional, owner-authorized after
+# installation, and read-only in this version.
+
+# Explicit runtime allowlist. Only these paths are copied on install and
+# replaced on update.
+#
+# The floor of >=0.20.0 is this list. Path-aware `distribution_owned` landed in
+# Hermes 0.20.0 (tag v2026.8.3), in commits a42e3e8ba4 "respect
+# distribution_owned allowlist in _copy_dist_payload" (2026-07-29) and
+# ee5a66ae3e "path-aware allowlist; preserve legacy copy-everything when
+# omitted" (2026-07-31). Verified by `git tag --contains` against the installed
+# source tree, sorted by creation date -- the default lexicographic tag sort
+# misleadingly reports v2026.8.13 as the earliest.
+#
+# Below 0.20.0 the manifest still parses, but _copy_dist_payload ignores the
+# allowlist and takes the legacy copy-everything branch. That has two
+# consequences: repository-only paths land in the installed profile, and
+# `skills` is treated as a single owned entry, so an update rmtree's the whole
+# installed skills/ directory including any skill the owner wrote. Credentials,
+# .env, local/, memories/ and sessions/ still survive, but a narrower floor
+# would advertise an isolation guarantee the runtime does not deliver.
+#
+# The floor is therefore set where the behaviour is correct, not where the
+# distribution merely installs.
+#
+# Everything else in this repository (README, docs, tests, evals, examples,
+# scripts, CI, contributor files, and vendor/) never reaches an installed
+# profile.
+#
+# Deliberately NOT owned, so updates never touch them: .env, auth.json, every
+# ads_google_*.json and ads_meta_*.json credential file, local/, memories/,
+# sessions/, logs/, config overrides, and any skill namespace the owner
+# creates outside skills/ads-core/ and skills/integrations/.
+#
+# Note: Hermes' own USER_OWNED_EXCLUDE protects auth.json, .env, memories,
+# sessions, logs, plans, workspace, and local, but does NOT list the
+# advertising credential filenames. This narrow allowlist is what keeps them
+# safe, and tests/update/test_update_preserves_owner_data.sh proves it with
+# sentinel files.
+distribution_owned:
+  - distribution.yaml
+  - profile.yaml
+  - SOUL.md
+  - config.yaml
+  - templates
+  - schemas
+  - references
+  - skills/ads-core
+  - skills/integrations

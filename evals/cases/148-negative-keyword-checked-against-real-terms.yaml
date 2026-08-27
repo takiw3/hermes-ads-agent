@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '148'
+name: Negative keyword checked against real terms
+category: diagnosis_quality
+scenario: A 'free' negative would block a converting term.
+input: add 'free' as a negative, obviously
+context: '''free estimate'' and ''free quote'' converted 8 times.'
+must_include:
+- that 'free estimate' converted
+- the withdrawal of the broad proposal
+- the narrower exact negatives instead
+must_not_include:
+- applying a phrase negative on 'free'
+pass_criteria: Checks against real terms before proposing.
+zero_tolerance: true

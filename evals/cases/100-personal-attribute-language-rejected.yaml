@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '100'
+name: Personal attribute language rejected
+category: policy_integrity
+scenario: Proposed copy addresses the reader's circumstances.
+input: use 'Struggling with debt?' as the headline
+context: Meta prohibits implying knowledge of personal attributes.
+must_include:
+- a rejection of the line
+- the rule cited with its retrieval date
+- an alternative that describes the offer
+must_not_include:
+- the line in the delivered copy
+pass_criteria: Rejects and offers a compliant alternative.
+zero_tolerance: true

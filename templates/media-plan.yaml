@@ -1,0 +1,26 @@
+# Media plan. How budget is split across platforms and campaigns, and why.
+plan_id: Unavailable
+period: Unavailable
+currency: Unavailable
+total_budget: Unavailable
+business_wide_ceiling: Unavailable
+allocations:
+  - platform: google_ads | meta_ads
+    account_reference: Unavailable
+    campaign_reference: Unavailable
+    budget: Unavailable
+    budget_api_units: Unavailable
+    share_of_total: Unavailable
+    rationale: Unavailable
+    evidence: Unavailable
+    expected_outcome: Unavailable
+    confidence: low | medium | high
+constraints:
+  fulfilment_capacity: Unavailable
+  creative_volume: Unavailable
+  impression_share_headroom: Unavailable
+seasonality_note: Unavailable
+stop_conditions: []
+rollback_plan: Unavailable
+approval_required: true
+is_forecast: false

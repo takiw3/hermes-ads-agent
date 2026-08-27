@@ -1,0 +1,48 @@
+# Platform account registry — OWNER-CONTROLLED
+#
+# Copy to local/platform-account-registry.yaml. Only accounts listed here can
+# be read. The integration clients refuse any account not on this list.
+#
+# Identifiers only. Credentials live in the files named in
+# docs/google-ads-setup.md and docs/meta-ads-setup.md, never here.
+
+google_ads:
+  - account_reference: google:acct-primary
+    account_id: Unavailable          # 10 digits, hyphens optional
+    access_path: direct | via_manager
+    login_customer_id: Unavailable   # manager id, only when access_path is via_manager
+    manager_or_business_id: Unavailable
+    configured_currency: Unavailable
+    configured_timezone: Unavailable
+    is_manager: false
+    is_test_account: false
+    label: Unavailable
+    market: Unavailable
+    allowlisted: false               # set true only after the owner confirms
+    verified_at: Unavailable
+    observed_currency: Unavailable
+    observed_timezone: Unavailable
+    match: Unavailable
+
+meta_ads:
+  - account_reference: meta:acct-primary
+    account_id: Unavailable          # act_<digits>
+    manager_or_business_id: Unavailable   # business id
+    configured_currency: Unavailable
+    configured_timezone: Unavailable
+    identity_assets:
+      page_id: Unavailable
+      instagram_actor_id: Unavailable
+      pixel_or_dataset_id: Unavailable
+      catalog_id: Unavailable
+    label: Unavailable
+    market: Unavailable
+    allowlisted: false
+    verified_at: Unavailable
+    observed_currency: Unavailable
+    observed_timezone: Unavailable
+    match: Unavailable
+
+# A mismatch between configured and observed values is a blocking finding, not
+# something to resolve by updating this file to match the platform. The likely
+# explanation is that the wrong account was registered.

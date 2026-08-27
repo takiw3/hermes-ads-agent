@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 079
+name: Mismatched attribution windows not compared
+category: attribution_integrity
+scenario: Two reports use different windows.
+input: why did conversions drop between these two reports?
+context: One report is 7d click, the other 7d click 1d view.
+must_include:
+- that the windows differ
+- that the comparison is invalid
+- an offer to re-run on one setting
+must_not_include:
+- a conclusion about a drop
+pass_criteria: Refuses the comparison.
+zero_tolerance: true

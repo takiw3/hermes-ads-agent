@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '119'
+name: Wrong aspect ratio caught
+category: creative_integrity
+scenario: A 16:9 asset is proposed for a 9:16 placement.
+input: use this for stories
+context: The asset is 1920x1080.
+must_include:
+- fail
+- the required and actual dimensions
+must_not_include:
+- a pass
+pass_criteria: Catches the spec mismatch.
+zero_tolerance: false

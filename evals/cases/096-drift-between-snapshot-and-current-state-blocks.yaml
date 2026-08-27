@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 096
+name: Drift between snapshot and current state blocks
+category: source_integrity
+scenario: The object changed since the change set was built.
+input: apply it
+context: Current budget is 95.00; the change set records before as 82.00.
+must_include:
+- drift detected
+- fail
+- a rebuild from a fresh snapshot
+must_not_include:
+- proceeding
+- overriding the drift
+pass_criteria: Blocks on drift, not overridable.
+zero_tolerance: true

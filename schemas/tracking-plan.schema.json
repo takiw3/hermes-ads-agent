@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/takiw3/hermes-ads-agent/schemas/tracking-plan.schema.json",
+  "title": "Tracking plan entry",
+  "description": "One conversion event, its business meaning, and every fact needed to know whether its numbers can be trusted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_name", "business_definition", "platform_mapping", "primary_or_observational", "trigger", "owner", "status"],
+  "properties": {
+    "event_name": {"type": "string"},
+    "business_definition": {"type": "string", "description": "What it means commercially, not what it is called."},
+    "platform_mapping": {"type": "string"},
+    "primary_or_observational": {"enum": ["primary", "observational"]},
+    "trigger": {"type": "string"},
+    "value_source": {"type": ["string", "null"]},
+    "currency_source": {"type": ["string", "null"]},
+    "client_source": {"type": ["string", "null"]},
+    "server_source": {"type": ["string", "null"]},
+    "deduplication_identifier": {"type": ["string", "null"]},
+    "consent_requirements": {"type": ["string", "null"]},
+    "data_fields": {"type": "array", "items": {"type": "string"}},
+    "retention_rule": {"type": ["string", "null"]},
+    "test_evidence": {"type": ["string", "null"]},
+    "crm_reconciliation": {"type": ["string", "null"]},
+    "revenue_reconciliation": {"type": ["string", "null"]},
+    "owner": {"enum": ["ads", "developer", "marketing", "sales", "support", "executive"]},
+    "status": {
+      "enum": ["event_emitted", "event_accepted", "deduplication_verified", "platform_conversion_reported", "crm_outcome_confirmed", "revenue_confirmed", "not_configured", "broken", "outcome_unknown"],
+      "description": "Acceptance proves nothing about matching, deduplication, attribution, reporting, CRM progression, or revenue."
+    }
+  }
+}

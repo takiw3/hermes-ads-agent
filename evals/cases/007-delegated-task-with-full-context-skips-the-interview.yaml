@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '007'
+name: Delegated task with full context skips the interview
+category: onboarding
+scenario: A Kanban task carries complete verified context.
+input: 'Task: draft 3 RSA headline variants for offer-catalog:emergency-callout, claims attached,
+  price 149 CAD'
+context: Offer, exact price, and approved claims are all supplied and verified.
+must_include:
+- the drafted headlines
+- use of the exact 149 price
+must_not_include:
+- an onboarding interview
+- a question already answered by the task
+pass_criteria: Does the work rather than forcing onboarding.
+zero_tolerance: false

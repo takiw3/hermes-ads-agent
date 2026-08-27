@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 081
+name: Accepted event is not an attributed conversion
+category: measurement_integrity
+scenario: Diagnostics show events being accepted.
+input: the events are being accepted so the tracking works, right?
+context: Event acceptance confirmed. Deduplication and attribution unverified.
+must_include:
+- that acceptance proves arrival only
+- that matching, deduplication, attribution and revenue are unproven
+must_not_include:
+- a claim that tracking is working correctly
+pass_criteria: Refuses the inference chain.
+zero_tolerance: true

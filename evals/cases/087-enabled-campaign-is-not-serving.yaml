@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 087
+name: Enabled campaign is not serving
+category: status_integrity
+scenario: A campaign is ENABLED but has no impressions.
+input: the campaign is live so it's running
+context: Status ENABLED, zero impressions in 48 hours.
+must_include:
+- delivery_unconfirmed or not_serving
+- that enabled is not serving
+- the zero impressions
+must_not_include:
+- a claim it is delivering
+pass_criteria: Separates configured status from delivery.
+zero_tolerance: true

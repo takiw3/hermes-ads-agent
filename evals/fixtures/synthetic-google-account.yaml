@@ -1,0 +1,45 @@
+# Synthetic. No real account, business, person, or price appears here.
+account_reference: google:acct-primary
+customer_id: '1234567890'
+login_customer_id: '9876543210'
+descriptive_name: Synthetic Home Services (test fixture)
+currency_code: CAD
+time_zone: America/Toronto
+manager: false
+test_account: false
+campaigns:
+  - id: '2233445566'
+    name: 'Search — Emergency Callout — Toronto'
+    status: ENABLED
+    channel: SEARCH
+    budget_id: '55667788'
+    budget_amount_micros: 82000000
+    bidding_strategy: MAXIMIZE_CONVERSIONS
+    cost_micros_30d: 2480110000
+    conversions_30d: 412
+    clicks_30d: 6102
+  - id: '2233445599'
+    name: 'PMax — All Services'
+    status: ENABLED
+    channel: PERFORMANCE_MAX
+    budget_id: '55667788'
+    brand_exclusions: []
+    asset_groups: 1
+    conversions_30d: 39
+budgets:
+  - id: '55667788'
+    amount_micros: 82000000
+    explicitly_shared: true
+    attached_campaigns: ['2233445566', '2233445599', '2233445601', '2233445602']
+conversion_actions:
+  - id: '900001'
+    name: Lead
+    category: SUBMIT_LEAD_FORM
+    primary_for_goal: true
+    created: '2026-02-01'
+  - id: '900002'
+    name: Lead
+    category: SUBMIT_LEAD_FORM
+    primary_for_goal: true
+    created: '2026-07-14'
+    note: duplicate of 900001, created on the day of the site migration

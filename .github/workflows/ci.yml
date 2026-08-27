@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege. This workflow reads the repository and nothing else.
+# No job here needs write access, packages, id-token, or any other scope.
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate distribution
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        # actions/checkout v7.0.1 pinned to a full commit SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        # actions/setup-python v7.0.0 pinned to a full commit SHA
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependency
+        run: python3 -m pip install pyyaml
+
+      - name: Repository validation (includes git history secret scan)
+        run: python3 scripts/validate.py --history
+
+      - name: Eval case validation
+        run: python3 scripts/run_evals.py
+
+  tests:
+    name: Test suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        # actions/checkout v7.0.1 pinned to a full commit SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Python
+        # actions/setup-python v7.0.0 pinned to a full commit SHA
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependency
+        run: python3 -m pip install pyyaml
+
+      # No credential is available to this workflow and no live Google or Meta
+      # call is made. It could not be: the shipped clients contain no mutation
+      # code path, and these suites inject a fake transport.
+      - name: Client unit tests (no network)
+        run: python3 tests/unit/test_clients.py
+
+      - name: Mocked API contract tests (no network)
+        run: python3 tests/integration-mocks/test_mocked_api.py
+
+      - name: Security, injection, and schema-lock tests
+        run: python3 tests/security/test_injection_and_secrets.py
+
+      - name: Behaviour contract tests
+        run: python3 tests/behavior/test_skill_contracts.py
+
+  install:
+    name: Profile installation and update tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        # actions/checkout v7.0.1 pinned to a full commit SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Python
+        # actions/setup-python v7.0.0 pinned to a full commit SHA
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependency
+        run: python3 -m pip install pyyaml
+
+      # Runs the payload, ownership, and isolation assertions that do not
+      # require the Hermes binary. When `hermes` is present the script
+      # additionally performs a real install into a throwaway HOME and
+      # HERMES_HOME; when it is absent those steps report "not run" rather
+      # than passing. The published-URL install is opt-in behind
+      # TEST_PUBLISHED_INSTALL=1 because it reaches the network.
+      - name: Distribution payload and isolation test
+        run: bash tests/installation/test_install.sh
+
+      - name: Update preservation test
+        run: bash tests/update/test_update_preserves_owner_data.sh

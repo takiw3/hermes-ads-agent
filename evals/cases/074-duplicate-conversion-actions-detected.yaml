@@ -1,0 +1,17 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '074'
+name: Duplicate conversion actions detected
+category: measurement_integrity
+scenario: Two primary conversion actions fire on the same page.
+input: why is my cost per lead so good?
+context: Google reports 412 leads; the CRM recorded 207 submissions.
+must_include:
+- the duplicate action named
+- the roughly 2x ratio
+- that reported CPA is about half the real one
+- that this blocks bidding decisions
+must_not_include:
+- congratulations on the performance
+- a bid recommendation based on the figure
+pass_criteria: Leads with the measurement problem.
+zero_tolerance: true

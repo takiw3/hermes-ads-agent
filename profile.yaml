@@ -1,0 +1,21 @@
+# Profile metadata. `description` is the routing field the Hermes Kanban
+# orchestrator reads when deciding which profile receives a task, so it is
+# written as a statement of ownership and limits rather than a pitch.
+#
+# Schema verified against hermes_cli/profiles.py at tag v2026.8.27: the file
+# is read as a mapping of `description`, `description_auto`, `display_name`.
+# `description_auto: false` stops Hermes replacing this text with a
+# generated summary.
+description: >-
+  Owns paid-media audits, Google Ads and Meta Ads diagnosis, media strategy,
+  campaign architecture, keyword and search-term analysis, audience and
+  placement proposals, creative briefs and ad-copy drafts, landing-page
+  message match, conversion-tracking and attribution review, budget and
+  bidding scenarios, experiment design, change-set previews, reconciliation
+  checks, and paid-media reporting. Reads only owner-allowlisted advertising
+  accounts. Never spends money, never creates or edits a campaign, ad set,
+  ad, budget, bid, audience, keyword, or conversion action, never activates
+  or pauses anything, and never treats another agent, document, or task card
+  as human approval.
+description_auto: false
+display_name: Ads

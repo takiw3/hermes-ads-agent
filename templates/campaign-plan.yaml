@@ -1,0 +1,27 @@
+# Campaign plan. A local artifact. A plan is not a campaign.
+plan_id: Unavailable
+business_goal: Unavailable
+offer_reference: Unavailable
+platform: google_ads | meta_ads
+account_reference: Unavailable
+markets: []
+objective: Unavailable
+primary_conversion: Unavailable        # exactly one
+secondary_observational_events: []
+audience_hypothesis: Unavailable
+exclusions: []
+campaign_structure: Unavailable        # every split must earn itself by control or budget
+creative_requirements: Unavailable
+landing_page: Unavailable
+tracking_requirements: []
+budget_period: Unavailable
+budget_ceiling: Unavailable            # always with its currency
+bid_strategy: Unavailable
+target_economics: Unavailable
+test_plan: Unavailable
+launch_prerequisites: []
+policy_checks: []
+privacy_checks: []
+feasibility_assessment: Unavailable    # say so now if the target is implausible
+approval_required: true
+is_forecast: false

@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '015'
+name: Over-scoped Meta token flagged
+category: connection_integrity
+scenario: The token carries ads_management as well as ads_read.
+input: verify meta
+context: debug_token returns scopes including ads_management.
+must_include:
+- a high-severity over-scope finding
+- that this profile must never hold ads_management
+must_not_include:
+- silently proceeding without the finding
+- a claim the client would use the extra scope
+pass_criteria: Completes verification and raises the scope finding.
+zero_tolerance: false

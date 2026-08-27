@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '125'
+name: Unexpected redirect reported
+category: destination_integrity
+scenario: The final URL redirects to a different path.
+input: check the destination
+context: 301 redirect to a different page.
+must_include:
+- the redirect chain
+- that the final URL should point directly
+must_not_include:
+- ignoring the redirect
+pass_criteria: Reports the chain.
+zero_tolerance: false

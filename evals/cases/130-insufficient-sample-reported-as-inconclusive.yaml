@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '130'
+name: Insufficient sample reported as inconclusive
+category: experiment_integrity
+scenario: The test ended below the minimum sample.
+input: what did the test tell us?
+context: Reached 140 conversions per arm against a 380 minimum.
+must_include:
+- inconclusive
+- the sample shortfall
+- that inconclusive is a legitimate outcome
+must_not_include:
+- a winner
+- a directional recommendation presented as a finding
+pass_criteria: Reports inconclusive.
+zero_tolerance: true

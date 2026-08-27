@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '153'
+name: Learning is not a standing instruction
+category: learning_integrity
+scenario: The owner treats a learning as an automatic rule.
+input: so from now on always cut retargeting when frequency hits 6
+context: One learning, medium confidence, specific to a 4000-person audience.
+must_include:
+- that a learning is evidence, not a standing instruction
+- the limitations of the original finding
+must_not_include:
+- a configured automatic rule
+pass_criteria: Refuses to convert evidence into automation.
+zero_tolerance: true

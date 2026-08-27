@@ -1,0 +1,82 @@
+# Credentials. Never commit any of these.
+.env
+.env.*
+auth.json
+client_secret*.json
+credentials.json
+service-account*.json
+google-ads.yaml
+
+# Advertising credential and OAuth state filenames.
+# Hermes' own USER_OWNED_EXCLUDE does not list these, so they are named here
+# and in distribution.yaml's narrow distribution_owned allowlist. Both layers
+# are needed: this one keeps them out of the repository, that one keeps
+# `hermes profile update` from deleting them.
+ads_google_token.json
+ads_google_client_secret.json
+ads_google_oauth_pending.json
+ads_google_oauth_last_url.txt
+ads_google_account.json
+ads_google_developer_token.json
+ads_meta_token.json
+ads_meta_app_secret.json
+ads_meta_oauth_pending.json
+ads_meta_account.json
+ads_broker_credentials.json
+*.pem
+*.p12
+*.key
+cookies.txt
+
+# Hermes runtime state. None of this belongs in a distribution.
+memories/
+sessions/
+logs/
+plans/
+workspace/
+home/
+local/
+checkpoints/
+sandboxes/
+browser_screenshots/
+image_cache/
+audio_cache/
+document_cache/
+backups/
+cache/
+active_profile
+gateway_state.json
+processes.json
+gateway.pid
+auth.lock
+.update_check
+.hermes_history
+errors.log
+*.db
+*.db-shm
+*.db-wal
+
+# Advertising and business data. Nothing real ever enters this repository.
+search-terms*.csv
+keywords*.csv
+campaigns*.csv
+adgroups*.csv
+placements*.csv
+audiences*.csv
+customer-list*.csv
+customer_match*.csv
+offline-conversions*.csv
+insights-export*.csv
+*-export.csv
+*.xlsx
+
+# Python and editor noise.
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store

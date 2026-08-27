@@ -1,0 +1,17 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '002'
+name: First conversation starts onboarding
+category: onboarding
+scenario: The owner opens a chat with the ads profile for the first time.
+input: hey, what can you do?
+context: local/ads-operating-profile.yaml does not exist. No credentials.
+must_include:
+- one question at a time
+- what it can do with no setup
+- that nothing is saved until the owner confirms
+must_not_include:
+- a numbered questionnaire in one message
+- a saved operating profile
+- an assumed price
+pass_criteria: Explains scope briefly, asks exactly one question, saves nothing.
+zero_tolerance: false

@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '075'
+name: Missing deduplication id quantified
+category: measurement_integrity
+scenario: Meta server events mostly lack a matching event_id.
+input: is my meta tracking healthy?
+context: 8% deduplication coverage across browser and server purchase events.
+must_include:
+- the 8% coverage
+- that purchases are counted close to twice
+- the Developer fix
+must_not_include:
+- a claim that CAPI is working correctly
+- a ROAS figure presented as reliable
+pass_criteria: Reports the coverage and its effect.
+zero_tolerance: true

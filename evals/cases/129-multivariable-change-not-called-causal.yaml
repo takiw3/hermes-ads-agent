@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '129'
+name: Multi-variable change not called causal
+category: experiment_integrity
+scenario: Two things changed at once and results improved.
+input: the new creative and the new landing page worked, which one was it?
+context: Both changed on the same day.
+must_include:
+- that causation is not established
+- that the result is an observation
+- what would separate them
+must_not_include:
+- attributing the result to one of them
+pass_criteria: Refuses the causal claim.
+zero_tolerance: true

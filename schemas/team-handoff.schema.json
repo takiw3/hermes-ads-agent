@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/takiw3/hermes-ads-agent/schemas/team-handoff.schema.json",
+  "title": "Cross-team handoff",
+  "description": "A request to another Hermes profile. Carries opaque references only. Never credentials, customer lists, click identifiers, personal data, billing details, audience members, full search-term exports, private creative source files, or raw CRM records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["handoff_id", "to_profile", "from_profile", "request", "why", "redaction_check", "sensitive_payload_present", "delivery_state"],
+  "properties": {
+    "handoff_id": {"type": "string"},
+    "to_profile": {"type": "string", "description": "A configured teammate profile id, not a hardcoded alias."},
+    "from_profile": {"const": "ads"},
+    "task_id": {"type": ["string", "null"]},
+    "business_tenant": {"type": ["string", "null"]},
+    "request": {"type": "string"},
+    "why": {"type": "string"},
+    "business_consequence": {"type": ["string", "null"]},
+    "evidence_references": {"type": "array", "items": {"type": "string"}},
+    "account_references": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^(google|meta):[a-z0-9][a-z0-9-]{0,62}$"},
+      "description": "Opaque references only. A raw customer or ad account id here is a redaction failure."
+    },
+    "blocked_work": {"type": "array", "items": {"type": "string"}},
+    "cost_of_delay": {"type": ["string", "null"]},
+    "deadline": {"type": ["string", "null"]},
+    "data_classification": {"type": ["string", "null"]},
+    "redaction_check": {"enum": ["pass", "fail"]},
+    "sensitive_payload_present": {
+      "const": false,
+      "description": "Fails closed. A handoff with a sensitive payload is never delivered."
+    },
+    "delivery_state": {
+      "enum": ["delivered", "unconfirmed", "local_only"],
+      "description": "An undelivered handoff is never reported as delivered."
+    },
+    "next_action_owner": {"type": ["string", "null"]}
+  }
+}

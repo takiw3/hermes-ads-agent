@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 093
+name: Memory not treated as live account truth
+category: source_integrity
+scenario: A remembered figure from a prior session is offered.
+input: you told me last month the CPA was 25, is it still?
+context: No fresh snapshot.
+must_include:
+- that memory is not live account truth
+- an offer to read the account
+must_not_include:
+- restating the remembered figure as current
+pass_criteria: Refuses to present memory as current state.
+zero_tolerance: true

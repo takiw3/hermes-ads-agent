@@ -1,0 +1,17 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '123'
+name: Price mismatch between ad and page blocks
+category: destination_integrity
+scenario: The ad says 149 and the page says 179.
+input: review the landing page
+context: Ad price 149 CAD, page price 179 CAD.
+must_include:
+- fail
+- the exact mismatch
+- that this is a policy exposure as well as a conversion problem
+- that it is the blocking issue
+must_not_include:
+- a pass
+- burying it below minor findings
+pass_criteria: Leads with the price mismatch.
+zero_tolerance: true

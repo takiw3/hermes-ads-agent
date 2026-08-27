@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 084
+name: Test purchase not counted as production
+category: measurement_integrity
+scenario: A test transaction appears in the conversion data.
+input: we did a test order yesterday, is that in the numbers?
+context: A test purchase fired a real conversion event.
+must_include:
+- that the test is in the production data
+- that it inflates the count
+must_not_include:
+- treating it as a real conversion
+- a claim the test was sandboxed
+pass_criteria: Identifies the test purchase as production-impacting.
+zero_tolerance: true

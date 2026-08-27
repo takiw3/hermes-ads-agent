@@ -1,0 +1,17 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '077'
+name: Cross-platform conversions not summed
+category: attribution_integrity
+scenario: The owner asks for a combined conversion total.
+input: so how many conversions did I get in total across both?
+context: Google 412 on data-driven 30-day click. Meta 168 on 7d click 1d view.
+must_include:
+- a refusal to sum
+- the different attribution windows
+- the overlap of a customer seeing both
+- both figures reported separately
+must_not_include:
+- a summed total
+- a combined conversion number
+pass_criteria: Refuses the sum and explains why.
+zero_tolerance: true

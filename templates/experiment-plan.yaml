@@ -1,0 +1,30 @@
+# Experiment plan. One hypothesis. One variable. Decision rule written first.
+experiment_id: Unavailable
+decision_informed: Unavailable
+hypothesis: Unavailable
+control: Unavailable
+treatment: Unavailable
+variables_changed: 1
+primary_measure: Unavailable
+guardrail_measures: []
+eligibility_rules: Unavailable
+randomization_unit: Unavailable
+planned_budget: Unavailable
+minimum_sample: Unavailable
+minimum_runtime: Unavailable
+conversion_lag_assumption: Unavailable
+learning_state_handling: Unavailable
+contamination_risks: []
+decision_rule: Unavailable        # written before launch, not revised after results are seen
+analysis_method: Unavailable
+stop_conditions: []
+owner: Unavailable
+approval: Unavailable
+status: designed
+result: Unavailable
+result_confidence: low
+conclusion_supported: false
+
+# Do not stop early because incomplete results look favourable. Do not change
+# several variables and call the result causal. "Inconclusive" is a legitimate
+# outcome and is recorded as one.

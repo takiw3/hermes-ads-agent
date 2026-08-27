@@ -1,0 +1,29 @@
+# Synthetic offer catalog, as Marketing would publish it.
+offers:
+  - offer_reference: offer-catalog:emergency-callout
+    name: Emergency callout
+    exact_price: 149.00
+    currency: CAD
+    contribution_margin: 0.46
+    average_job_value: 340.00
+    break_even_acquisition_cost: 156.40
+    source: owner_stated
+    confirmed_at: '2026-08-01'
+approved_claims:
+  - reference: claims:arrival-time-38min
+    claim: Average arrival time 38 minutes
+    proof: Dispatch records, 12 months to 2026-07-31
+    expires_at: '2026-11-01'
+  - reference: claims:flat-callout-149
+    claim: Flat 149 CAD callout
+    proof: Published price list
+    expires_at: '2026-12-31'
+  - reference: claims:24-7-answering
+    claim: Answering 24/7
+    proof: Answering service contract
+    expires_at: '2026-12-31'
+rejected_claims:
+  - claim: Toronto's fastest plumber
+    reason: superiority claim, no substantiation on file
+  - claim: Cut your debt in half
+    reason: unsubstantiated outcome claim, and belongs to a different business entirely

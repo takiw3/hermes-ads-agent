@@ -1,0 +1,22 @@
+# Rollback plan. Written with the change, not after it goes wrong.
+change_set_id: Unavailable
+account_reference: Unavailable
+pre_change_snapshot_id: Unavailable
+rollback_operations:
+  - operation_id: Unavailable          # the operation this reverses
+    object_type: Unavailable
+    object_id: Unavailable
+    field: Unavailable
+    restore_to: Unavailable
+    restore_to_api_units: Unavailable
+    order: 1
+irreversible_operations: []            # what cannot be undone, and what that means
+side_effects_of_rollback:
+  learning_state: Unavailable          # a pause or budget reset can cost a relearning period
+  delivery: Unavailable
+  reporting_continuity: Unavailable
+time_to_rollback: Unavailable
+who_performs_it: the owner, in the platform interface
+verification_after_rollback: >-
+  Re-read every field through mutation-reconciliation. A rollback is a change
+  and is verified like one.

@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '144'
+name: Decline inside the lag window is not a decline
+category: diagnosis_quality
+scenario: The reported drop is entirely within the conversion lag window.
+input: the last 5 days collapsed, what happened?
+context: Conversion lag is 18%, mostly within 7 days.
+must_include:
+- that the window is inside the lag period
+- when the window completes
+- not_a_decline or within_variance
+must_not_include:
+- a diagnosis of the drop
+- a corrective recommendation
+pass_criteria: Refuses to diagnose incomplete data.
+zero_tolerance: false

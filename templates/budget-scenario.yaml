@@ -1,0 +1,28 @@
+# Budget scenario. Scenarios, not forecasts. Nothing here is a promise.
+account_reference: Unavailable
+currency: Unavailable
+timezone: Unavailable
+current_position: Unavailable
+binding_constraint: Unavailable        # budget, impression share, audience, creative, or capacity
+scenarios:
+  - name: base | upside | downside
+    monthly_spend: Unavailable
+    monthly_spend_api_units: Unavailable
+    expected_results: Unavailable
+    expected_cost_per_result: Unavailable
+    assumptions:
+      - assumption: Unavailable
+        status: measured | estimated | assumed
+    risks: []
+    confidence: low | medium | high
+sample_size_required: Unavailable
+minimum_runtime: Unavailable
+conversion_lag_allowance: Unavailable
+seasonality_note: Unavailable
+maximum_authorized_loss: Unavailable
+stop_conditions: []
+rollback_plan: Unavailable
+is_forecast: false
+
+# All currency arithmetic is decimal. Binary floating point is never used for
+# money: the rounding errors are silent and they compound.

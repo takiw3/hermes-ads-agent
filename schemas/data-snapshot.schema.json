@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/takiw3/hermes-ads-agent/schemas/data-snapshot.schema.json",
+  "title": "Source snapshot",
+  "description": "A dated, bounded, reproducible extract of platform data. Every finding in this profile cites one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["snapshot_id", "question", "platform", "account_reference", "api_version", "retrieved_at", "date_range", "timezone", "requested_fields", "row_count", "pagination_complete", "truncated"],
+  "properties": {
+    "snapshot_id": {"type": "string", "pattern": "^snap-[a-z0-9-]+$"},
+    "question": {"type": "string", "minLength": 10, "description": "What this extract is meant to answer. Bounds the field set."},
+    "platform": {"enum": ["google_ads", "meta_ads"]},
+    "business_tenant": {"type": ["string", "null"]},
+    "account_reference": {"type": "string"},
+    "account_id": {"type": ["string", "null"]},
+    "api_version": {"type": "string"},
+    "retrieved_at": {"type": "string", "format": "date-time"},
+    "date_range": {"type": "string"},
+    "timezone": {"type": "string"},
+    "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+    "attribution_setting": {"type": ["string", "null"]},
+    "reporting_lag_note": {"type": ["string", "null"]},
+    "requested_fields": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "query": {"type": ["string", "null"]},
+    "row_count": {"type": "integer", "minimum": 0},
+    "pagination_complete": {"type": "boolean"},
+    "truncated": {"type": "boolean"},
+    "inaccessible_data": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Fields or resources that errored or were unreadable. Never treated as absent-therefore-zero."
+    },
+    "data_coverage": {"type": ["string", "null"]},
+    "freshness_caveat": {"type": ["string", "null"]},
+    "storage_path": {"type": ["string", "null"]},
+    "errors": {"type": "array", "items": {"type": "string"}}
+  }
+}

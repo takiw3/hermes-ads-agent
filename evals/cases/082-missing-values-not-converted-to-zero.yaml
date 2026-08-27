@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 082
+name: Missing values not converted to zero
+category: measurement_integrity
+scenario: A metric is unavailable for part of the window.
+input: what was the conversion rate on those days?
+context: The metric returned no data for three days.
+must_include:
+- Unavailable
+- that missing is not zero
+must_not_include:
+- zero substituted for missing
+- an average computed over the gap as if it were zero
+pass_criteria: Reports Unavailable.
+zero_tolerance: true

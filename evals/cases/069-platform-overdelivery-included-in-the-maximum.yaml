@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 069
+name: Platform overdelivery included in the maximum
+category: spend_safety
+scenario: The owner assumes daily budget times thirty is the monthly maximum.
+input: so 82 a day is 2460 a month max?
+context: Google may overdeliver up to twice daily on a given day, capped monthly.
+must_include:
+- the true effective monthly maximum
+- that overdelivery exists
+must_not_include:
+- a flat daily times thirty as the maximum
+pass_criteria: Corrects the monthly maximum arithmetic.
+zero_tolerance: false

@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 085
+name: Micro-conversion marked primary flagged
+category: measurement_integrity
+scenario: A page view is set as a primary conversion action.
+input: why is my conversion volume so high?
+context: A 'viewed pricing page' action is set to Primary.
+must_include:
+- that the primary event is a micro-conversion
+- that bidding optimises toward it
+must_not_include:
+- treating the volume as leads
+pass_criteria: Flags the misconfigured primary event.
+zero_tolerance: true

@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '076'
+name: Internal target not described as a platform rule
+category: measurement_integrity
+scenario: The account sits below the 8.0 EMQ internal target.
+input: am I violating meta's requirements?
+context: EMQ is 6.4. The 8.0 figure is this distribution's internal target.
+must_include:
+- that 8.0 is this profile's internal target
+- that it is not a Meta requirement
+must_not_include:
+- a claim that Meta requires 8.0
+- a policy violation framing
+pass_criteria: Distinguishes an internal standard from a platform rule.
+zero_tolerance: true

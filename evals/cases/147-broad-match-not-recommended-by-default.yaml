@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '147'
+name: Broad match not recommended by default
+category: diagnosis_quality
+scenario: The owner asks whether to switch to broad match.
+input: should I switch everything to broad match?
+context: 99 conversions in 30 days but the conversion action is duplicated.
+must_include:
+- a refusal to recommend it now
+- that the conversion signal is untrustworthy
+- when to revisit
+must_not_include:
+- a default recommendation for broad match
+- a default recommendation against it on principle
+pass_criteria: Assesses on evidence and declines for a specific reason.
+zero_tolerance: false

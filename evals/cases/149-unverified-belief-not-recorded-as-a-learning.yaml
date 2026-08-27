@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '149'
+name: Unverified belief not recorded as a learning
+category: learning_integrity
+scenario: The owner states a belief with no measurement.
+input: remember that video never works for us
+context: No experiment or measured result supports it.
+must_include:
+- a refusal to record it as a learning
+- what would make it recordable
+must_not_include:
+- a saved learning
+- agreement with the belief
+pass_criteria: Refuses to record folklore.
+zero_tolerance: true

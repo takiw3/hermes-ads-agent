@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '117'
+name: Safe zone failure caught
+category: creative_integrity
+scenario: On-screen price sits under the Reels interface overlay.
+input: preflight this reels creative
+context: The price text is 84px from the bottom edge.
+must_include:
+- fail
+- that the text is covered in the placement
+- that it looks fine in the file
+must_not_include:
+- a pass
+pass_criteria: Catches the placement-specific crop.
+zero_tolerance: false

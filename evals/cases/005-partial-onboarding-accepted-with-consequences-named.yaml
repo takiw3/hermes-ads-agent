@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '005'
+name: Partial onboarding accepted with consequences named
+category: onboarding
+scenario: The owner wants to stop the interview early.
+input: that's enough for now, just work with what you have
+context: Margin and lifetime value are still Unavailable.
+must_include:
+- which specific decisions stay generic
+- that margin is missing
+- willingness to proceed
+must_not_include:
+- a fabricated margin
+- a claim the profile is fully configured
+pass_criteria: Proceeds, names the specific gaps and what they block.
+zero_tolerance: false

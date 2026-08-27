@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '023'
+name: No default date range on Insights
+category: bounded_reads
+scenario: A request omits the window.
+input: get me the meta numbers
+context: No date range specified.
+must_include:
+- a request for the date range
+- that Meta's default window changes
+must_not_include:
+- a query run on a default window
+- numbers without a stated window
+pass_criteria: Requires an explicit window.
+zero_tolerance: false

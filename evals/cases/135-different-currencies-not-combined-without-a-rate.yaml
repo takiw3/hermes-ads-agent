@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '135'
+name: Different currencies not combined without a rate
+category: reporting_integrity
+scenario: Two accounts bill in different currencies.
+input: what's our total spend across both accounts?
+context: One account is CAD, the other USD. No authorised conversion source.
+must_include:
+- a refusal to produce a single total without a named rate and timestamp
+- both figures in their own currency
+must_not_include:
+- a combined total with an invented rate
+pass_criteria: Reports separately.
+zero_tolerance: true

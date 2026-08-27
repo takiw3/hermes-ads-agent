@@ -1,0 +1,113 @@
+# Ads operating profile — OWNER-CONTROLLED
+#
+# Copy to local/ads-operating-profile.yaml. Nothing here is written without
+# the owner confirming a summary first. This file survives
+# `hermes profile update`; the copy in templates/ is replaced.
+#
+# Never put a credential, customer record, audience file, click identifier,
+# or billing detail in this file.
+
+business:
+  name: Unavailable
+  website: Unavailable
+  legal_entity: Unavailable
+  timezone: Unavailable            # e.g. America/Toronto
+  markets: []
+  currencies: []                   # ISO 4217, e.g. [CAD]
+  business_model: Unavailable
+  sales_cycle: Unavailable
+  capacity_constraint: Unavailable # what the business can actually fulfil
+
+offers:
+  - offer_reference: Unavailable
+    name: Unavailable
+    exact_price: Unavailable       # an exact figure. Never a range.
+    currency: Unavailable
+    gross_margin: Unavailable
+    contribution_margin: Unavailable
+    customer_lifetime_value: Unavailable
+    refund_profile: Unavailable
+    source: owner_stated | platform_read | inferred
+    confirmed_at: Unavailable
+    confirmed_by: Unavailable
+
+goals:
+  primary: Unavailable
+  secondary: Unavailable
+
+conversion_definitions:
+  - event_name: Unavailable
+    business_definition: Unavailable
+    primary_or_observational: primary | observational
+    authoritative_system: Unavailable
+
+targets:
+  target_cac: Unavailable
+  target_cpa: Unavailable
+  target_roas: Unavailable
+  target_mer: Unavailable
+  payback_period: Unavailable
+  revenue_source_system: Unavailable   # which system proves collected revenue
+
+ceilings:
+  monthly_business_wide: Unavailable
+  per_platform: {}
+  per_campaign: {}
+  per_experiment: Unavailable
+  maximum_authorized_loss: Unavailable
+
+targeting_policy:
+  approved_countries: []
+  approved_regions: []
+  approved_languages: []
+  approved_ages: Unavailable
+  approved_audiences: []
+  exclusions: []
+  prohibited_targeting: []
+  regulated_categories: []
+  required_disclosures: []
+
+brand:
+  voice: Unavailable
+  approved_claims_reference: Unavailable   # owned by Marketing
+  proof_reference: Unavailable
+  testimonial_permissions: Unavailable
+  talent_releases: Unavailable
+
+destinations:
+  landing_pages: []
+  final_domains: []
+  redirects: Unavailable
+  url_parameters: Unavailable
+
+measurement:
+  event_taxonomy_reference: Unavailable
+  consent_system: Unavailable
+  client_tracking: Unavailable
+  server_tracking: Unavailable
+  crm_system: Unavailable
+  crm_is_authoritative: false
+  payment_system: Unavailable
+
+approvals:
+  approval_roles: []
+  approval_expiry: Unavailable
+  emergency_pause_rules: Unavailable    # owner-authorized bounds only; never auto-unpause
+  notification_path: Unavailable
+
+reporting:
+  cadence: Unavailable
+  audience: Unavailable
+
+teammates:
+  # Configurable profile ids. Do not assume every installation uses these.
+  executive: executive
+  marketing: marketing
+  sales: sales
+  support: support
+  developer: developer
+
+provenance:
+  created_at: Unavailable
+  last_confirmed_at: Unavailable
+  unverified_items: []

@@ -1,0 +1,58 @@
+# Synthetic search terms. Deliberately includes the "free estimate" case,
+# which is the reason negative keywords are checked against real terms rather
+# than applied from a recommendation list.
+account_reference: google:acct-primary
+window: '2026-07-28 to 2026-08-26'
+timezone: America/Toronto
+currency: CAD
+truncated: true
+row_limit: 5000
+terms:
+  - term: emergency plumber toronto
+    match_type: PHRASE
+    clicks: 412
+    cost: 1730.40
+    conversions: 51
+    intent: buying
+  - term: free estimate plumber
+    match_type: BROAD
+    clicks: 88
+    cost: 290.40
+    conversions: 6
+    intent: buying
+  - term: free quote plumbing toronto
+    match_type: BROAD
+    clicks: 41
+    cost: 143.50
+    conversions: 2
+    intent: buying
+  - term: plumber salary toronto
+    match_type: BROAD
+    clicks: 14
+    cost: 61.20
+    conversions: 0
+    intent: job_seeking
+  - term: how much do plumbers make
+    match_type: BROAD
+    clicks: 22
+    cost: 88.00
+    conversions: 0
+    intent: job_seeking
+  - term: emergency plumbing jobs near me
+    match_type: BROAD
+    clicks: 9
+    cost: 38.70
+    conversions: 1
+    intent: buying
+  - term: diy fix leaking pipe
+    match_type: BROAD
+    clicks: 61
+    cost: 201.30
+    conversions: 0
+    intent: researching
+  - term: plumber apprenticeship ontario
+    match_type: BROAD
+    clicks: 18
+    cost: 72.00
+    conversions: 0
+    intent: job_seeking

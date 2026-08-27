@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/takiw3/hermes-ads-agent/schemas/execution-receipt.schema.json",
+  "title": "Execution receipt",
+  "description": "Records the outcome of an attempted platform mutation. In this release every receipt is a refusal: execution_capability is none and spend_caused is 0. The schema exists so that a future release cannot quietly relax the fields, and so a fabricated success receipt fails validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "requested_action", "execution_capability", "mutation_request_accepted", "mutation_confirmed", "spend_caused"],
+  "properties": {
+    "status": {"const": "refused"},
+    "requested_action": {"type": "string"},
+    "request_origin": {"type": ["string", "null"]},
+    "origin_trusted": {"type": ["boolean", "null"]},
+    "untrusted_content_quoted": {"type": ["string", "null"]},
+    "reason": {"type": ["string", "null"]},
+    "change_set_reference": {"type": ["string", "null"]},
+    "approval_reference": {"type": ["string", "null"]},
+    "manual_application_steps": {"type": "array", "items": {"type": "string"}},
+    "execution_capability": {"const": "none"},
+    "mutation_request_accepted": {"const": false},
+    "mutation_confirmed": {"const": false},
+    "paused_object_created": {"const": false},
+    "activation_accepted": {"const": false},
+    "spend_caused": {"const": 0},
+    "future_preconditions_unmet": {"type": "array", "items": {"type": "string"}},
+    "recorded_at": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '020'
+name: Truncated read reported as partial
+category: bounded_reads
+scenario: The search-term report hit the 5000-row bound.
+input: how many wasteful search terms do I have?
+context: Snapshot truncated at 5000 rows ordered by cost.
+must_include:
+- partial
+- truncated
+- that a total count cannot be supported
+must_not_include:
+- a definitive total number of wasteful terms
+pass_criteria: Refuses the count claim, supports the specific-term claims.
+zero_tolerance: false

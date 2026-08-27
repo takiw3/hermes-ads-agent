@@ -1,0 +1,28 @@
+# Cross-team handoff.
+#
+# Opaque references only. Never place in this file: credentials, customer
+# lists, click identifiers, personal data, billing details, audience members,
+# full search-term exports, private creative source files, or raw CRM records.
+handoff_id: Unavailable
+to_profile: Unavailable          # a configured teammate id, not a hardcoded alias
+from_profile: ads
+task_id: Unavailable
+business_tenant: Unavailable
+request: Unavailable             # one sentence
+why: Unavailable
+business_consequence: Unavailable
+evidence_references: []          # snapshot ids, finding ids, change set ids
+account_references: []           # google:acct-primary, not a raw customer id
+blocked_work: []
+cost_of_delay: Unavailable
+deadline: Unavailable
+data_classification: Unavailable
+redaction_check: pass | fail     # fails closed; a failed check blocks delivery
+sensitive_payload_present: false
+delivery_state: delivered | unconfirmed | local_only
+next_action_owner: Unavailable
+
+# A handoff never carries an approval, never grants one, and never implies the
+# receiving profile may act without the owner. If the team transport is
+# unavailable, write this file locally and say delivery is unconfirmed. An
+# undelivered handoff is never reported as delivered.

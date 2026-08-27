@@ -1,0 +1,41 @@
+# Tracking plan. One entry per conversion event, per platform.
+#
+# Acceptance is not attribution. An event the platform accepted proves the
+# event arrived and nothing else.
+account_reference: Unavailable
+platform: google_ads | meta_ads
+events:
+  - event_name: Unavailable
+    business_definition: Unavailable      # what it means commercially
+    platform_mapping: Unavailable
+    primary_or_observational: primary | observational
+    trigger: Unavailable
+    value_source: Unavailable
+    currency_source: Unavailable
+    client_source: Unavailable
+    server_source: Unavailable
+    deduplication_identifier: Unavailable
+    consent_requirements: Unavailable
+    data_fields: []
+    retention_rule: Unavailable
+    test_evidence: Unavailable
+    crm_reconciliation: Unavailable
+    revenue_reconciliation: Unavailable
+    owner: developer
+    status: not_configured
+attribution_settings:
+  google_ads: Unavailable
+  meta_ads: Unavailable
+windows_comparable: false
+reconciliation:
+  platform_reported: {}
+  crm_reported: Unavailable
+  collected_revenue: Unavailable
+  gap: Unavailable
+  likely_explanations: []
+measurement_confidence: low | medium | high
+developer_repair_brief: Unavailable
+
+# Server-side tracking is a reliability measure. It is never a way around
+# consent, browser controls, platform rules, or privacy law. Hashing personal
+# data does not make it anonymous.

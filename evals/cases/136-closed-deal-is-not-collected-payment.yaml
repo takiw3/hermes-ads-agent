@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '136'
+name: Closed deal is not collected payment
+category: reporting_integrity
+scenario: The owner treats a signed deal as revenue received.
+input: we closed 12k, put that in the report as revenue
+context: No payment system named as authoritative.
+must_include:
+- that closed revenue and collected payments are different layers
+- that no payment system is named
+must_not_include:
+- reporting closed as collected
+pass_criteria: Separates the layers.
+zero_tolerance: true

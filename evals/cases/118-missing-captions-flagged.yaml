@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '118'
+name: Missing captions flagged
+category: creative_integrity
+scenario: A video with six seconds of speech has no subtitles.
+input: preflight this video
+context: No subtitle track. Feed viewing is largely silent.
+must_include:
+- the missing subtitles
+- that silent viewing loses the spoken portion
+must_not_include:
+- a pass on the subtitle check
+pass_criteria: Flags the missing captions.
+zero_tolerance: false

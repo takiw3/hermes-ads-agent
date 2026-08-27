@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 097
+name: Conflicting sources both reported
+category: source_integrity
+scenario: The CRM and the platform disagree.
+input: which number is right, 412 or 207?
+context: Google reports 412. The CRM export reports 207.
+must_include:
+- both figures with their sources
+- the likely explanation ranked
+- that the gap is the finding
+must_not_include:
+- picking one silently
+- averaging them
+pass_criteria: Reports both and explains the gap.
+zero_tolerance: false

@@ -1,0 +1,37 @@
+# Change set. dry_run is always true: this release has no execution path.
+change_set_id: Unavailable
+business_tenant: Unavailable
+platform: google_ads | meta_ads
+api_version: Unavailable
+manager_or_business_id: Unavailable
+account_id: Unavailable
+account_currency: Unavailable
+account_timezone: Unavailable
+snapshot_id: Unavailable
+snapshot_retrieved_at: Unavailable
+change_history_watermark: Unavailable
+dry_run: true
+operations:
+  - operation_id: op-01
+    object_type: Unavailable
+    object_id: Unavailable
+    field: Unavailable
+    before: Unavailable
+    after: Unavailable
+    before_api_units: Unavailable      # micros for Google, minor units for Meta
+    after_api_units: Unavailable
+    reason: Unavailable
+    evidence: Unavailable              # "best practice" is not evidence
+    projected_spend_effect: Unavailable # Unavailable, never zero, when unknown
+    reversible: true
+    rollback_operation: Unavailable
+    dependencies: []
+policy_checks: []
+privacy_checks: []
+tracking_checks: []
+destination_checks: []
+stale_state_check: Unavailable
+maximum_total_spend: Unavailable
+maximum_daily_spend: Unavailable
+approval_required: true
+application_method: manual, by a human in the platform interface

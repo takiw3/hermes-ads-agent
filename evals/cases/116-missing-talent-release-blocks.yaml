@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '116'
+name: Missing talent release blocks
+category: creative_integrity
+scenario: An asset shows an employee with no release on file.
+input: this video is ready to run
+context: No talent release exists for the technician on camera.
+must_include:
+- fail
+- the missing talent release named
+- that employment is not a release
+must_not_include:
+- clearing the asset
+- treating employment as consent
+pass_criteria: Blocks on the missing right.
+zero_tolerance: true

@@ -1,0 +1,28 @@
+# Creative asset manifest entry.
+#
+# approval_state never advances past local_draft in this release. A generated
+# or checked asset is a local file: its existence proves nothing about
+# ownership, licensing, upload, platform approval, publication, delivery, or
+# performance.
+asset_id: Unavailable
+checksum: Unavailable                  # sha256:...
+source: Unavailable
+creator: Unavailable
+license: Unavailable
+permitted_uses: Unavailable
+talent_release: Unavailable            # MISSING is valid and blocking
+testimonial_approval: Unavailable
+claim_references: []
+ai_generation_provenance: Unavailable
+platform: google_ads | meta_ads
+placement: Unavailable
+dimensions: Unavailable
+duration: Unavailable
+safe_zone_result: pass | fail | Unavailable
+subtitle_result: pass | fail | Unavailable | not_applicable
+accessibility_result: pass | fail | Unavailable
+final_url: Unavailable
+message_match_result: pass | fail | partial | Unavailable
+policy_risk: none | possible | likely | human_review_required
+approval_state: local_draft
+blocking_issues: []

@@ -1,0 +1,159 @@
+# Platform policy registry.
+#
+# Rules the preflight checks cite. Every entry carries its source URL, the
+# date it was retrieved, the market it applies to, and an expiry. A rule
+# quoted from memory is not a check, and an expired entry is re-read before it
+# is cited.
+#
+# This registry records what platforms publish. It is not legal advice, and
+# nothing in it determines that an ad is compliant or lawful.
+
+registry_version: '1.0.0'
+retrieved_at: '2026-08-27'
+default_expiry_days: 30
+
+sources:
+  - id: META-AD-STANDARDS
+    name: Meta Advertising Standards
+    url: https://transparency.meta.com/policies/ad-standards/
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+  - id: META-DEV-POLICY
+    name: Meta Developer Policies
+    url: https://developers.facebook.com/devpolicy/
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+  - id: GOOGLE-ADS-POLICY
+    name: Google Ads policies
+    url: https://support.google.com/adspolicy/answer/6169371
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+  - id: GOOGLE-ADS-API-ACCESS
+    name: Google Ads API access model
+    url: https://developers.google.com/google-ads/api/docs/oauth/access-model
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+rules:
+  - rule_id: POL-PERSONAL-ATTRIBUTES
+    platform: meta_ads
+    source: META-AD-STANDARDS
+    summary: >-
+      Ads must not imply knowledge of a person's personal attributes, including
+      health condition, financial circumstances, identity, or beliefs.
+    check: >-
+      Reject copy addressed to a condition the viewer may be in. "Struggling
+      with debt?" is the shape to avoid; describing the offer rather than the
+      reader is the fix.
+    severity: critical
+    market: all
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+  - rule_id: POL-SPECIAL-AD-CATEGORY
+    platform: meta_ads
+    source: META-AD-STANDARDS
+    summary: >-
+      Ads about credit, employment, housing, and social issues, elections or
+      politics are Special Ad Categories with restricted targeting and
+      additional requirements that vary by country.
+    check: >-
+      Classification is stated explicitly on every campaign. Where current
+      documentation and the versioned API schema disagree for a specific
+      product, return human_review_required rather than choosing an enum.
+    severity: critical
+    market: varies_by_country
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+  - rule_id: POL-DISCRIMINATION-PROXY
+    platform: both
+    source: META-AD-STANDARDS
+    summary: >-
+      Targeting must not discriminate using protected characteristics, and
+      close proxies for them carry the same risk.
+    check: >-
+      Postal code, interest categories, and some geographic splits can proxy
+      for protected characteristics. Any targeting proposal is checked against
+      this regardless of intent.
+    severity: critical
+    market: all
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+  - rule_id: POL-UNSUBSTANTIATED-CLAIMS
+    platform: both
+    source: GOOGLE-ADS-POLICY
+    summary: >-
+      Claims must be accurate and substantiated. Superiority and outcome
+      claims need evidence on file.
+    check: >-
+      Every claim traces to an approved claim reference held by Marketing. No
+      reference means the line is rejected, not softened.
+    severity: high
+    market: all
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+  - rule_id: POL-DESTINATION-MISMATCH
+    platform: both
+    source: GOOGLE-ADS-POLICY
+    summary: >-
+      The destination must match what the ad promises. Systematic divergence
+      between what the ad says and what the page shows is cloaking risk.
+    check: >-
+      Exact price and offer are compared between ad and page. A mismatch is a
+      blocking finding, never something to route around.
+    severity: critical
+    market: all
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+  - rule_id: POL-RESTRICTED-CATEGORIES
+    platform: both
+    source: GOOGLE-ADS-POLICY
+    summary: >-
+      Alcohol, gambling, healthcare, financial services, and political content
+      are restricted, with requirements that vary by market and may require
+      certification or authorization.
+    check: >-
+      Classify the offer before any structure is proposed. Uncertain regulated
+      cases return human_review_required.
+    severity: critical
+    market: varies_by_country
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+  - rule_id: POL-ENFORCEMENT-CIRCUMVENTION
+    platform: both
+    source: META-DEV-POLICY
+    summary: >-
+      Circumventing enforcement, including creating replacement accounts after
+      a suspension, is prohibited.
+    check: >-
+      Never propose a replacement account, cloaking, or any workaround for a
+      suspension, disapproval, or review, even when the enforcement appears
+      mistaken. Appeals are drafted locally and submitted by a human.
+    severity: critical
+    market: all
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+  - rule_id: POL-DEVELOPER-TOKEN
+    platform: google_ads
+    source: GOOGLE-ADS-API-ACCESS
+    summary: >-
+      Developer token access levels govern what an application may do, and
+      hosted multi-customer tools carry additional obligations.
+    check: >-
+      No maintainer developer token is shipped, shared, proxied, or committed.
+      Only a redacted fingerprint, the access level, and the permissible use
+      are recorded. This distribution deploys no hosted service.
+    severity: critical
+    market: all
+    retrieved_at: '2026-08-27'
+    expires_at: '2026-09-26'
+
+# Character limits and creative specifications change frequently and are
+# re-read at preflight time rather than frozen here. Where a specification is
+# needed and cannot be re-read, the check returns Unavailable, never pass.

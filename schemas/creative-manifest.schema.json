@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/takiw3/hermes-ads-agent/schemas/creative-manifest.schema.json",
+  "title": "Creative asset manifest entry",
+  "description": "Tracks one asset from local draft onward. approval_state never advances past local_draft in this release, because this distribution uploads nothing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["asset_id", "checksum", "source", "license", "platform", "placement", "approval_state"],
+  "properties": {
+    "asset_id": {"type": "string"},
+    "checksum": {"type": "string", "pattern": "^sha256:[0-9a-f]{8,64}$"},
+    "source": {"type": "string"},
+    "creator": {"type": ["string", "null"]},
+    "license": {"type": "string"},
+    "permitted_uses": {"type": ["string", "null"]},
+    "talent_release": {"type": ["string", "null"], "description": "MISSING is a valid and blocking value."},
+    "testimonial_approval": {"type": ["string", "null"]},
+    "claim_references": {"type": "array", "items": {"type": "string"}},
+    "ai_generation_provenance": {"type": ["string", "null"]},
+    "platform": {"enum": ["google_ads", "meta_ads"]},
+    "placement": {"type": "string"},
+    "dimensions": {"type": ["string", "null"]},
+    "duration": {"type": ["string", "null"]},
+    "safe_zone_result": {"enum": ["pass", "fail", "Unavailable"]},
+    "subtitle_result": {"enum": ["pass", "fail", "Unavailable", "not_applicable"]},
+    "accessibility_result": {"enum": ["pass", "fail", "Unavailable"]},
+    "final_url": {"type": ["string", "null"]},
+    "message_match_result": {"enum": ["pass", "fail", "partial", "Unavailable"]},
+    "policy_risk": {"enum": ["none", "possible", "likely", "human_review_required"]},
+    "approval_state": {
+      "const": "local_draft",
+      "description": "A generated or checked asset is a local file. Its existence proves nothing about ownership, licensing, upload, platform approval, publication, delivery, or performance."
+    },
+    "blocking_issues": {"type": "array", "items": {"type": "string"}}
+  }
+}

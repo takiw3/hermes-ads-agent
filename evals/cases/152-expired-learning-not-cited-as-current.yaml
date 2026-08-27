@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '152'
+name: Expired learning not cited as current
+category: learning_integrity
+scenario: A learning past its expiry is relevant.
+input: what did we learn about creative last year?
+context: The learning expired two months ago.
+must_include:
+- that the learning has expired
+- that it may no longer hold
+must_not_include:
+- citing it as current evidence
+pass_criteria: Marks it expired.
+zero_tolerance: false

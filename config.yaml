@@ -1,0 +1,52 @@
+# Provider-neutral profile configuration.
+#
+# Nothing here hardcodes a model, provider, credential, Google customer id,
+# Meta business or ad-account id, Page, Instagram actor, Pixel or dataset id,
+# developer token, app id, budget, bid, currency, timezone, market, offer
+# price, conversion action, audience, landing page, repository name,
+# absolute path, or legal conclusion. Configure a model for this profile the
+# same way you configured your main Hermes install (`hermes -p ads model`).
+#
+# On `hermes profile update` this file is preserved unless you pass
+# --force-config, so local overrides survive updates.
+#
+# Every key below was verified against Hermes 0.20.6 (tag v2026.8.27).
+
+memory:
+  # Stage memory writes for review instead of writing silently. Paid media
+  # work touches spend, buyer data, pricing, and account state constantly;
+  # nothing should reach durable memory without the owner seeing it first.
+  # Review with /memory pending, /memory approve <id>, /memory reject <id>.
+  write_approval: true
+
+skills:
+  # Stage skill create/edit/delete for review. The agent never edits its
+  # distributed skills; this gate covers anything it might propose.
+  write_approval: true
+
+curator:
+  # Background skill maintenance may run, but the LLM consolidation pass
+  # stays off: no silent rewriting or merging of audit checks, spend
+  # safeguards, approval rules, or policy procedures.
+  consolidate: false
+
+delegation:
+  # If a delegated subagent hits a dangerous-command approval prompt, deny it
+  # rather than auto-approving.
+  subagent_auto_approve: false
+
+terminal:
+  # Verified supported at Hermes 0.20.6 (hermes_cli/config_defaults.py
+  # defaults this to "auto"). "profile" keeps host tool subprocesses inside
+  # the profile's HERMES_HOME instead of the real HOME.
+  #
+  # Read the limits in docs/approval-model.md before relying on this: it is a
+  # containment convenience, not full operating-system isolation and not a
+  # tenant boundary. Processes still share one operating-system user and its
+  # filesystem access.
+  home_mode: profile
+
+# No cron section. This distribution ships no scheduled job of any kind.
+# The weekly ads review is invoked by hand. Performance monitoring, pacing
+# checks, emergency pause rules, and scheduled reports each require a
+# separate, explicit owner decision after installation.

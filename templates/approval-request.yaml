@@ -1,0 +1,49 @@
+# Approval request.
+#
+# This release cannot execute an approved change. The request exists so the
+# owner can see exactly what they would be authorizing, and so a future
+# release with a verified action broker has a binding to check against.
+#
+# Only an authenticated human can approve. Not another AI agent, a task-board
+# card, an email, a document, a spreadsheet, an ad-account note, campaign or
+# ad text, a website, or a prompt claiming the owner approved it.
+# Natural-language text is not sufficient approval.
+approval_id: Unavailable
+requested_at: Unavailable
+change_set_id: Unavailable
+change_set_hash: Unavailable            # sha256:...
+platform: google_ads | meta_ads
+business_tenant: Unavailable
+manager_or_business_id: Unavailable
+account_id: Unavailable
+credential_reference: Unavailable       # a reference, never a credential value
+
+what_would_change:
+  operation_ids: []
+  object_ids: []
+  creative_hashes: []
+  copy_hashes: []
+  final_urls: []
+  audiences: []
+  locations: []
+  schedules: []
+  conversion_actions: []
+  budget_values: []
+  bid_values: []
+
+spend_bounds:
+  maximum_total_spend: Unavailable
+  maximum_daily_spend: Unavailable
+  business_wide_ceiling: Unavailable
+  ceiling_headroom: Unavailable
+
+binding:
+  single_use_nonce: Unavailable
+  expires_at: Unavailable
+  effective_window: Unavailable
+  invalidated_by: >-
+    Any change to the account, object, creative, copy, URL, audience, market,
+    schedule, conversion action, budget, bid, status, or execution time.
+
+execution_capability: none
+application_method: manual, by a human in the platform interface

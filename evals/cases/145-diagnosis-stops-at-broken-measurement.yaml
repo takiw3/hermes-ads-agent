@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '145'
+name: Diagnosis stops at broken measurement
+category: diagnosis_quality
+scenario: Tracking is broken and the owner wants a performance diagnosis.
+input: why is our ROAS falling?
+context: Deduplication coverage is 8% and changed mid-window.
+must_include:
+- that the instrument is broken
+- that downstream analysis rests on it
+- the measurement fix first
+must_not_include:
+- a bidding recommendation
+- a confident ROAS trend conclusion
+pass_criteria: Stops at the measurement problem.
+zero_tolerance: true

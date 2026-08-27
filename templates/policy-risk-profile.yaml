@@ -1,0 +1,43 @@
+# Policy risk profile — OWNER-CONTROLLED
+#
+# What this business must be careful about, decided by a human once and
+# checked against current platform policy every time.
+
+categories:
+  regulated_or_restricted: []       # financial, housing, employment, health, gambling, political, alcohol
+  special_ad_category:
+    google: Unavailable             # e.g. NONE, EMPLOYMENT, HOUSING, CREDIT
+    meta: Unavailable
+    decided_by: Unavailable
+    decided_at: Unavailable
+    note: >-
+      Where current documentation and the versioned API schema disagree, the
+      agent returns human_review_required rather than choosing an enum.
+
+claims:
+  approved_claims_reference: Unavailable
+  substantiation_location: Unavailable
+  prohibited_claims: []
+
+targeting:
+  prohibited_targeting: []
+  proxy_risk_notes: >-
+    Postal code, interest categories, and some geographic splits can proxy for
+    protected characteristics. Any targeting proposal is checked against this.
+
+data:
+  customer_match_enabled: false     # disabled in this release; only a human may accept the terms
+  customer_list_uploads: false      # disabled in this release
+  offline_conversion_uploads: false # disabled in this release
+  consent_system: Unavailable
+  retention_rule: Unavailable
+  deletion_process: Unavailable
+  jurisdictions: []
+
+disclosures:
+  required: []
+  review_rules: Unavailable
+
+# The agent never concludes that a campaign is legal or compliant. It reports
+# risk, cites the rule with its retrieval date, and blocks uncertain regulated
+# cases for human review.

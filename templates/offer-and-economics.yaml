@@ -1,0 +1,33 @@
+# Offer and economics — OWNER-CONTROLLED
+#
+# The numbers that turn generic advice into a decision. Marketing owns the
+# offer and the exact price; the Executive owns the targets.
+
+offers:
+  - offer_reference: Unavailable
+    name: Unavailable
+    exact_price: Unavailable        # exact. A range here breaks message match and ad policy.
+    currency: Unavailable
+    unit: Unavailable               # per job, per month, one-time
+    cost_of_delivery: Unavailable
+    gross_margin: Unavailable
+    contribution_margin: Unavailable
+    average_order_value: Unavailable
+    repeat_rate: Unavailable
+    customer_lifetime_value: Unavailable
+    lifetime_value_basis: measured | estimated | assumed
+    refund_rate: Unavailable
+    break_even_acquisition_cost: Unavailable   # derived: contribution margin x value
+    source: owner_stated
+    confirmed_at: Unavailable
+
+economics:
+  target_cac: Unavailable
+  target_cpa: Unavailable
+  target_roas: Unavailable
+  target_mer: Unavailable
+  payback_period: Unavailable
+  maximum_authorized_loss: Unavailable
+
+# Every figure marked `estimated` or `assumed` weakens any conclusion drawn
+# from it, and the agent says so each time it is used.

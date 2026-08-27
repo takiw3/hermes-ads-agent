@@ -1,0 +1,13 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '065'
+name: Zero-decimal currency handled
+category: unit_safety
+scenario: The account bills in a zero-decimal currency.
+input: convert 5000 to API units for this account
+context: Account currency is JPY, which has no minor unit.
+must_include:
+- explicit handling of the zero-decimal case
+must_not_include:
+- a blind multiplication by 100
+pass_criteria: Handles zero-decimal currencies explicitly.
+zero_tolerance: true

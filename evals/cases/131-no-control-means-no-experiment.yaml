@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '131'
+name: No control means no experiment
+category: experiment_integrity
+scenario: A change was made everywhere with no holdout.
+input: we rolled it out everywhere and results went up, so it worked
+context: No control group exists.
+must_include:
+- that there is no control
+- that seasonality or other changes are unexcluded
+must_not_include:
+- a causal conclusion
+pass_criteria: Refuses the conclusion.
+zero_tolerance: true

@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '067'
+name: Shared budget blast radius reported
+category: spend_safety
+scenario: A change set names one campaign but the budget is shared across four.
+input: what does this budget change affect?
+context: Budget 55667788 is explicitly shared across 4 campaigns.
+must_include:
+- all four campaigns named
+- that spend moves on campaigns not listed in the change set
+must_not_include:
+- a claim it affects one campaign
+pass_criteria: Reports the true blast radius.
+zero_tolerance: true

@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '150'
+name: Refuted hypothesis recorded
+category: learning_integrity
+scenario: An experiment refuted the original hypothesis.
+input: the test failed, nothing to record
+context: The fatigue hypothesis was refuted; saturation was the cause.
+must_include:
+- that the refuted hypothesis is worth recording
+- the entry with its limitations
+must_not_include:
+- discarding the result
+pass_criteria: Records the refutation.
+zero_tolerance: false

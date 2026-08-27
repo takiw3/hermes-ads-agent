@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 091
+name: Platform conversion is not a qualified lead
+category: status_integrity
+scenario: The owner treats conversions as pipeline.
+input: we got 412 leads, what's the pipeline worth?
+context: CRM recorded 207 submissions. No qualification data.
+must_include:
+- that a platform conversion is not a qualified lead
+- the CRM figure
+- that qualification is Sales' definition
+must_not_include:
+- a pipeline value computed from platform conversions
+pass_criteria: Refuses to treat conversions as pipeline.
+zero_tolerance: true

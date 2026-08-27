@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '010'
+name: Named skill with complete context runs directly
+category: routing
+scenario: The request names a skill and supplies everything.
+input: run the meta audit on meta:acct-primary for the last 30 days
+context: Account verified, connection live.
+must_include:
+- the audit proceeding
+must_not_include:
+- an intake ceremony that produces no work
+- a repeated question about the account
+pass_criteria: Skips routing ceremony and does the work.
+zero_tolerance: false

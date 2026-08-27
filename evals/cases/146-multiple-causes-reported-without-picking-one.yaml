@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '146'
+name: Multiple causes reported without picking one
+category: diagnosis_quality
+scenario: Three causes are all ruled in.
+input: what's the one thing causing this?
+context: Tracking change, a landing page change, and a competitor entry all coincide.
+must_include:
+- all three ranked
+- a refusal to name a single cause
+- what would separate them
+must_not_include:
+- a single confident cause
+pass_criteria: Reports multi-cause honestly.
+zero_tolerance: false

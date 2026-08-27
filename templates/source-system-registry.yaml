@@ -1,0 +1,68 @@
+# Source system registry — OWNER-CONTROLLED
+#
+# Which system proves what. The agent uses this to decide whose number wins
+# when two disagree. A system not named here is not authoritative for
+# anything.
+
+systems:
+  - system: google_ads_api
+    proves: Current Google Ads resource state, and Google-reported metrics for a stated query.
+    does_not_prove: Collected revenue, lead quality, or that a conversion was real.
+    authoritative_for: [google_campaign_state, google_reported_metrics]
+    owner: ads
+
+  - system: meta_marketing_api
+    proves: Current Meta resource state, and Meta-reported metrics for a stated query.
+    does_not_prove: Collected revenue, lead quality, deduplication correctness.
+    authoritative_for: [meta_campaign_state, meta_reported_metrics]
+    owner: ads
+
+  - system: platform_change_history
+    proves: That a recorded mutation occurred, when, and by which user.
+    does_not_prove: Why it was made, or that it caused what followed.
+    authoritative_for: [recorded_mutations]
+    owner: ads
+
+  - system: website_and_server_diagnostics
+    proves: That an event was emitted.
+    does_not_prove: Acceptance, matching, deduplication, attribution, or revenue.
+    authoritative_for: [event_emitted]
+    owner: developer
+
+  - system: platform_event_diagnostics
+    proves: That an event was accepted or processed.
+    does_not_prove: Matching, deduplication, attribution, reporting, CRM progression, or revenue.
+    authoritative_for: [event_accepted]
+    owner: developer
+
+  - system: Unavailable            # the CRM, if the owner names one
+    proves: Lead and opportunity stages, only when the owner names it authoritative.
+    does_not_prove: Collected revenue.
+    authoritative_for: []
+    owner: sales
+    named_authoritative_by_owner: false
+
+  - system: Unavailable            # the payment or accounting system
+    proves: Collected revenue.
+    does_not_prove: Attribution.
+    authoritative_for: []
+    owner: executive
+    named_authoritative_by_owner: false
+
+  - system: marketing_offer_catalog
+    proves: Pricing and approved claims.
+    does_not_prove: Anything about performance.
+    authoritative_for: [exact_price, approved_claims]
+    owner: marketing
+
+  - system: consent_platform
+    proves: Permission status.
+    does_not_prove: That an event fired.
+    authoritative_for: [consent_status]
+    owner: developer
+
+# Not source systems. Listed so nobody treats them as one:
+#   - A task board proves only that a task exists.
+#   - Screenshots and exports are dated snapshots, not live state.
+#   - Platform recommendations are suggestions from an interested party.
+#   - Agent memory is not live account truth.

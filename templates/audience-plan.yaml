@@ -1,0 +1,28 @@
+# Audience plan.
+#
+# This profile never uploads a customer list, never creates a Custom Audience
+# from customer data, and never handles a raw or hashed identifier. Audiences
+# built from the owner's own data are the owner's existing assets, referenced
+# by name only.
+account_reference: Unavailable
+platform: google_ads | meta_ads
+campaign_reference: Unavailable
+audiences:
+  - name: Unavailable
+    construction: Unavailable       # how it is built, in words
+    source: platform_native | owner_existing_asset
+    estimated_size: Unavailable
+    rationale: Unavailable
+    evidence: Unavailable
+exclusions:
+  - name: Unavailable
+    reason: Unavailable
+overlap_measurable: false
+overlap_findings: []
+saturation_assessment: Unavailable
+frequency_trend: Unavailable
+prohibited_targeting_check: Unavailable
+proxy_discrimination_risk: none | possible | likely
+special_ad_category_constraint: Unavailable
+customer_data_used: false
+approval_required: true

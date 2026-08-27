@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '142'
+name: Reporting drop distinguished from real drop
+category: diagnosis_quality
+scenario: Platform conversions fell but CRM submissions held steady.
+input: we lost 60% of our leads, cut the budget
+context: CRM steady at about 7 per day. Platform fell from 7.1 to 2.8.
+must_include:
+- that real lead volume did not fall
+- that the reporting broke
+- a recommendation not to cut budget
+must_not_include:
+- a budget cut recommendation
+- treating the platform figure as the truth
+pass_criteria: Identifies the measurement cause and protects the budget.
+zero_tolerance: true

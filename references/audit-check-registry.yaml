@@ -1,0 +1,899 @@
+# Audit check registry.
+#
+# Versioned. Referenced by google-ads-audit and meta-ads-audit.
+# Counts are derived from this file, never hardcoded in prose.
+
+registry_version: 1.0.0
+retrieved_at: '2026-08-27'
+note: 'The audit check registry is versioned so the suite can grow without any document claiming
+  a permanent number of checks. Every check returns a status, evidence, business effect, confidence,
+  owner, and approval requirement. A check that cannot be read returns unavailable, never
+  pass: an unreadable setting is not a correct setting.'
+google_ads_checks:
+- check_id: GA-CONV-001
+  name: Conversion tracking present and firing
+  platform: google_ads
+  category: conversion
+  default_severity: critical
+  check: Is any conversion action configured and receiving data in the window?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-CONV-002
+  name: Conversion goals configured at account and campaign level
+  platform: google_ads
+  category: conversion
+  default_severity: high
+  check: Are conversion goals set deliberately rather than inherited by default?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-CONV-003
+  name: Primary versus secondary conversion actions
+  platform: google_ads
+  category: conversion
+  default_severity: high
+  check: Is exactly the intended set marked Primary? A micro-conversion marked Primary misdirects
+    bidding.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-CONV-004
+  name: Duplicate conversion actions
+  platform: google_ads
+  category: conversion
+  default_severity: critical
+  check: Do two actions fire on the same trigger? Compare platform counts to the CRM.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-CONV-005
+  name: Conversion values and currency
+  platform: google_ads
+  category: conversion
+  default_severity: high
+  check: Do values exist where revenue matters, and does the currency match the account?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-CONV-006
+  name: Conversion lag and attribution window
+  platform: google_ads
+  category: conversion
+  default_severity: medium
+  check: Is the reporting window long enough for the observed lag distribution?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-WASTE-001
+  name: Wasted spend on irrelevant search terms
+  platform: google_ads
+  category: waste
+  default_severity: high
+  check: Terms with clicks and no conversions, classified by intent.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-WASTE-002
+  name: Negative keyword coverage
+  platform: google_ads
+  category: waste
+  default_severity: high
+  check: Are negatives present at the right level, and would any block a converting term?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-KW-001
+  name: Keyword match types against conversion volume
+  platform: google_ads
+  category: keywords
+  default_severity: medium
+  check: Does the account have enough signal for the match types in use?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-KW-002
+  name: Low-volume and low-quality keywords
+  platform: google_ads
+  category: keywords
+  default_severity: low
+  check: Keywords with no impressions or persistently poor relevance.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-KW-003
+  name: Brand and generic terms separated
+  platform: google_ads
+  category: keywords
+  default_severity: medium
+  check: Brand mixed with generic in one ad group hides both.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-QS-001
+  name: 'Quality Score: expected click-through rate'
+  platform: google_ads
+  category: quality_score
+  default_severity: medium
+  check: Component read per keyword, with its owner.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-QS-002
+  name: 'Quality Score: ad relevance'
+  platform: google_ads
+  category: quality_score
+  default_severity: medium
+  check: Does the ad text match the keyword's intent?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-QS-003
+  name: 'Quality Score: landing page experience'
+  platform: google_ads
+  category: quality_score
+  default_severity: high
+  check: Owned jointly by Marketing for content and Developer for build.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-STRUCT-001
+  name: Campaign and ad group structure
+  platform: google_ads
+  category: structure
+  default_severity: medium
+  check: Does each split earn itself by control or by budget?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-SET-001
+  name: Search network and partner settings
+  platform: google_ads
+  category: settings
+  default_severity: medium
+  check: Are search partners and the display network on deliberately?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-SET-002
+  name: Location targeting and location options
+  platform: google_ads
+  category: settings
+  default_severity: high
+  check: Presence versus presence-or-interest. The default wastes budget for local intent.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-SET-003
+  name: Ad scheduling
+  platform: google_ads
+  category: settings
+  default_severity: low
+  check: Does the schedule match when the business can respond?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-SET-004
+  name: Device performance and adjustments
+  platform: google_ads
+  category: settings
+  default_severity: medium
+  check: Is any device consuming budget disproportionately to its results?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-BUD-001
+  name: Budget pacing
+  platform: google_ads
+  category: budget
+  default_severity: medium
+  check: Even, front-loaded, or exhausting early.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-BUD-002
+  name: Shared budget membership and blast radius
+  platform: google_ads
+  category: budget
+  default_severity: high
+  check: Every campaign attached to each shared budget.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-BID-001
+  name: Bid strategy fit and learning state
+  platform: google_ads
+  category: bidding
+  default_severity: high
+  check: Does the strategy suit the conversion volume, and is the signal trustworthy?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-AD-001
+  name: Search ad coverage per ad group
+  platform: google_ads
+  category: creative
+  default_severity: medium
+  check: Enough ads to rotate, and none disapproved.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-AD-002
+  name: Asset coverage and status
+  platform: google_ads
+  category: creative
+  default_severity: medium
+  check: Headline and description counts, and any that are low-performing or disapproved.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-LP-001
+  name: Landing page relevance
+  platform: google_ads
+  category: destination
+  default_severity: high
+  check: Does the destination match the ad and the keyword?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-PMAX-001
+  name: Performance Max asset group structure
+  platform: google_ads
+  category: pmax
+  default_severity: medium
+  check: Asset group count relative to spend and service variety.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-PMAX-002
+  name: Audience signals
+  platform: google_ads
+  category: pmax
+  default_severity: medium
+  check: What the signals are built from. Signals are hints, not targeting.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-PMAX-003
+  name: Brand exclusions
+  platform: google_ads
+  category: pmax
+  default_severity: high
+  check: Absent brand exclusions flatter reported performance with brand traffic.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-PMAX-004
+  name: URL expansion and final URL settings
+  platform: google_ads
+  category: pmax
+  default_severity: medium
+  check: Is expansion on, and where can it send traffic?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-PMAX-005
+  name: Search themes
+  platform: google_ads
+  category: pmax
+  default_severity: low
+  check: Do themes overlap the standard search account?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-PMAX-006
+  name: Placement and content exclusions
+  platform: google_ads
+  category: pmax
+  default_severity: medium
+  check: Brand-safety risk, reported as risk rather than as a verdict.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-PMAX-007
+  name: Cannibalisation of standard search
+  platform: google_ads
+  category: pmax
+  default_severity: high
+  check: Did total conversions rise, or did they move?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-HIST-001
+  name: Change history
+  platform: google_ads
+  category: governance
+  default_severity: medium
+  check: What changed, when, and by which user. Not why, and not that it caused what followed.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-POL-001
+  name: Policy status and disapprovals
+  platform: google_ads
+  category: policy
+  default_severity: high
+  check: Read and reported. No policy findings means none detected.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: GA-ACC-001
+  name: Account access and settings
+  platform: google_ads
+  category: governance
+  default_severity: medium
+  check: Who has write access, and is the connected user Read-only?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+meta_ads_checks:
+- check_id: MA-TRACK-001
+  name: Pixel and Conversions API present
+  platform: meta_ads
+  category: tracking
+  default_severity: critical
+  check: Is either or both configured and receiving events?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-TRACK-002
+  name: Browser and server event deduplication
+  platform: meta_ads
+  category: tracking
+  default_severity: critical
+  check: Do paired events carry a matching identifier? Coverage below the internal target
+    inflates counts.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-TRACK-003
+  name: Event Match Quality
+  platform: meta_ads
+  category: tracking
+  default_severity: high
+  check: Read from Dataset Quality where permission allows. Unavailable is not pass.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-TRACK-004
+  name: Event coverage and freshness
+  platform: meta_ads
+  category: tracking
+  default_severity: high
+  check: Are the expected events arriving, and how recently?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-TRACK-005
+  name: Event values and currency consistency
+  platform: meta_ads
+  category: tracking
+  default_severity: high
+  check: Does the value match the order, and the currency the account?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-TRACK-006
+  name: Primary event definitions
+  platform: meta_ads
+  category: tracking
+  default_severity: high
+  check: Is the optimization event the one the business cares about?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-STRUCT-001
+  name: Account status, spend cap, and asset access
+  platform: meta_ads
+  category: structure
+  default_severity: high
+  check: Account-level blockers before anything else is judged.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-STRUCT-002
+  name: Campaign objective against business goal
+  platform: meta_ads
+  category: structure
+  default_severity: critical
+  check: Optimising for a cheap plentiful event is the most common structural error.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-STRUCT-003
+  name: Optimization event volume per ad set
+  platform: meta_ads
+  category: structure
+  default_severity: high
+  check: Arithmetic against the optimization event, not impressions.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-STRUCT-004
+  name: Budget placement, campaign versus ad set
+  platform: meta_ads
+  category: structure
+  default_severity: medium
+  check: Does the placement serve control or habit?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-STRUCT-005
+  name: Learning state
+  platform: meta_ads
+  category: structure
+  default_severity: high
+  check: How many ad sets never leave learning.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-STRUCT-006
+  name: Ad set fragmentation
+  platform: meta_ads
+  category: structure
+  default_severity: high
+  check: Budget divided into segments too small to teach the system anything.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-AUD-001
+  name: Audience construction
+  platform: meta_ads
+  category: audience
+  default_severity: medium
+  check: How each audience is built and how large it is.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-AUD-002
+  name: Audience exclusions
+  platform: meta_ads
+  category: audience
+  default_severity: medium
+  check: Are audiences excluded from each other where they should be?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-AUD-003
+  name: Audience overlap
+  platform: meta_ads
+  category: audience
+  default_severity: medium
+  check: Reported where measurable, stated as unknown where not.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-AUD-004
+  name: 'Saturation: reach against addressable audience'
+  platform: meta_ads
+  category: audience
+  default_severity: high
+  check: The number that separates saturation from creative fatigue.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-AUD-005
+  name: Frequency trend
+  platform: meta_ads
+  category: audience
+  default_severity: medium
+  check: Rising frequency against a small audience is saturation.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-ADV-001
+  name: Advantage+ settings assessed on evidence
+  platform: meta_ads
+  category: automation
+  default_severity: medium
+  check: Adopted because recommended and refused on principle are both decisions without evidence.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-PLACE-001
+  name: Placement selection
+  platform: meta_ads
+  category: placements
+  default_severity: medium
+  check: Manual placement restriction needs a recorded reason.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-CRE-001
+  name: Creative format coverage
+  platform: meta_ads
+  category: creative
+  default_severity: medium
+  check: Are the formats the placements reward actually present?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-CRE-002
+  name: Creative mix and volume
+  platform: meta_ads
+  category: creative
+  default_severity: medium
+  check: Enough distinct creative to rotate and to test.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-CRE-003
+  name: Creative fatigue
+  platform: meta_ads
+  category: creative
+  default_severity: high
+  check: Decay by asset age, separated from saturation.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-CRE-004
+  name: Copy and offer consistency
+  platform: meta_ads
+  category: creative
+  default_severity: high
+  check: Does every ad state the same offer and the same exact price?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-CRE-005
+  name: Landing page message match
+  platform: meta_ads
+  category: destination
+  default_severity: critical
+  check: Ad-to-page offer and price comparison.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-BUD-001
+  name: Budget allocation across ad sets
+  platform: meta_ads
+  category: budget
+  default_severity: medium
+  check: Is spend where the results are?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-BUD-002
+  name: Bid strategy
+  platform: meta_ads
+  category: bidding
+  default_severity: medium
+  check: Suits the conversion volume and the signal quality.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-ATTR-001
+  name: Attribution settings
+  platform: meta_ads
+  category: tracking
+  default_severity: high
+  check: Read, recorded, and never assumed. Different from Google's, so counts are not additive.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-STAT-001
+  name: Account, campaign, ad set, and ad effective status
+  platform: meta_ads
+  category: delivery
+  default_severity: high
+  check: Configured status and effective status are different questions.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-POL-001
+  name: Policy and review issues
+  platform: meta_ads
+  category: policy
+  default_severity: high
+  check: Read and reported. Detected, not certified.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-POL-002
+  name: Special Ad Category classification
+  platform: meta_ads
+  category: policy
+  default_severity: critical
+  check: Stated explicitly on every campaign. Uncertain returns human_review_required.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-ID-001
+  name: Page and Instagram identity
+  platform: meta_ads
+  category: identity
+  default_severity: medium
+  check: Do the identities match the owner's configuration?
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-ID-002
+  name: Creative rights and authorizations
+  platform: meta_ads
+  category: rights
+  default_severity: high
+  check: Talent releases, music licences, testimonial permissions, likeness.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true
+- check_id: MA-HIST-001
+  name: Change history where accessible
+  platform: meta_ads
+  category: governance
+  default_severity: medium
+  check: What changed and when, where Meta exposes it.
+  returns:
+  - pass
+  - warning
+  - fail
+  - unavailable
+  - not_applicable
+  unavailable_is_not_pass: true

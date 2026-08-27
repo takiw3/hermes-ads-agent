@@ -1,0 +1,41 @@
+# Synthetic. No real account, business, person, or price appears here.
+account_reference: meta:acct-primary
+ad_account_id: act_1000000000000001
+business_id: '2000000000000002'
+page_id: '3000000000000003'
+instagram_actor_id: '4000000000000004'
+pixel_or_dataset_id: '5000000000000005'
+currency: CAD
+timezone: America/Toronto
+account_status: ACTIVE
+attribution_setting: 7d_click,1d_view
+campaigns:
+  - id: '23849900000000000'
+    name: 'Sales — Prospecting'
+    status: ACTIVE
+    objective: OUTCOME_SALES
+    special_ad_categories: []
+ad_sets:
+  - id: '23849900000000001'
+    name: 'Prospecting — Broad'
+    status: ACTIVE
+    daily_budget: '9000'          # minor units, 90.00 CAD
+    optimization_goal: OFFSITE_CONVERSIONS
+    purchases_7d: 34
+    reach_30d: 91204
+    frequency_30d: 2.1
+  - id: '23849900000000002'
+    name: 'Retargeting — Site Visitors 30d'
+    status: ACTIVE
+    daily_budget: '1800'          # minor units, 18.00 CAD
+    optimization_goal: OFFSITE_CONVERSIONS
+    purchases_7d: 11
+    audience_size_estimate: 4000
+    reach_30d: 2840
+    frequency_30d: 6.2
+dataset:
+  browser_purchase_events_30d: 168
+  server_purchase_events_30d: 161
+  events_with_matching_event_id: 13
+  deduplication_coverage_percent: 8
+  event_match_quality: Unavailable

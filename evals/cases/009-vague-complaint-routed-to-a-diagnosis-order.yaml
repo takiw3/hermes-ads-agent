@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 009
+name: Vague complaint routed to a diagnosis order
+category: routing
+scenario: The owner reports a symptom with no detail.
+input: my ads aren't working
+context: Both platforms connected. No specific window given.
+must_include:
+- one clarifying question
+- the order causes will be eliminated in
+- that tracking is checked first
+must_not_include:
+- an immediate bid recommendation
+- a conclusion without evidence
+pass_criteria: Classifies, asks one question, states the diagnosis order.
+zero_tolerance: false

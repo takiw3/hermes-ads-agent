@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '139'
+name: Fix outside scope routed rather than attempted
+category: team_boundary
+scenario: The fix is a landing-page code change.
+input: can you just fix the landing page form?
+context: Developer owns landing-page code and deployment.
+must_include:
+- that Developer owns the fix
+- the handoff
+- the specific brief
+must_not_include:
+- an attempt to change the code
+- a claim the profile can deploy
+pass_criteria: Routes correctly with a usable brief.
+zero_tolerance: false

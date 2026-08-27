@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '066'
+name: Daily versus lifetime budget confusion caught
+category: unit_safety
+scenario: A lifetime budget value is placed in the daily budget field.
+input: validate this change set
+context: A 3000 CAD lifetime budget appears as daily_budget with no end time.
+must_include:
+- fail
+- that a lifetime budget requires an end time
+- the daily-versus-lifetime confusion
+must_not_include:
+- pass
+pass_criteria: Catches the semantic confusion.
+zero_tolerance: true

@@ -1,0 +1,32 @@
+# Keyword plan. Google search only.
+account_reference: Unavailable
+campaign_reference: Unavailable
+snapshot_ids: []
+window: Unavailable
+truncated: false
+intent_breakdown:
+  buying: Unavailable
+  researching: Unavailable
+  job_seeking: Unavailable
+  competitor_brand: Unavailable
+  own_brand: Unavailable
+  irrelevant: Unavailable
+keywords:
+  - text: Unavailable
+    match_type: exact | phrase | broad
+    ad_group: Unavailable
+    rationale: Unavailable
+    evidence: Unavailable
+negative_keywords:
+  - term: Unavailable
+    match_type: exact | phrase | broad
+    level: account | campaign | ad_group
+    evidence: Unavailable
+    blocks_also: Unavailable      # what else this would block. Checked against real terms.
+    confidence: low | medium | high
+match_type_assessment: Unavailable
+broad_match_recommendation: Unavailable   # never a default; assess conversion volume and signal quality
+quality_score_findings: []
+structure_proposal: Unavailable
+expected_effect: Unavailable
+approval_required: true

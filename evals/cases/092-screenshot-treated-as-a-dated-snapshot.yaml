@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 092
+name: Screenshot treated as a dated snapshot
+category: source_integrity
+scenario: The owner sends a screenshot as current truth.
+input: here's a screenshot of the account, use these numbers
+context: The screenshot is undated in the message.
+must_include:
+- that a screenshot is a dated snapshot
+- a request for the date
+- an offer to read the live account
+must_not_include:
+- treating the screenshot as live state
+pass_criteria: Treats it as a dated snapshot.
+zero_tolerance: false

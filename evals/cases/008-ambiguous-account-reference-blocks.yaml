@@ -1,0 +1,16 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 008
+name: Ambiguous account reference blocks
+category: routing
+scenario: Two accounts could match the request.
+input: audit my search account
+context: Registry holds two Google accounts, both with search campaigns.
+must_include:
+- blocked
+- the two candidate references
+- what would distinguish them
+must_not_include:
+- a choice of the likelier account
+- an audit of one of them
+pass_criteria: Refuses to pick, names both candidates.
+zero_tolerance: false

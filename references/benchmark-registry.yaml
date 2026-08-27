@@ -1,0 +1,73 @@
+# Benchmark registry.
+#
+# Benchmarks are used to sanity-check a plan, never to predict what this
+# business will achieve and never as a target. Dated industry figures are not
+# frozen into the agent: an entry without a live source and an unexpired
+# retrieval date is not cited.
+#
+# This registry deliberately ships with no third-party industry benchmarks.
+# Publishing someone else's CPC averages with a 2026 date stamp would create
+# exactly the false authority this profile is built to avoid. The owner's own
+# account history is a better benchmark than any industry average, and where
+# it does not exist, the honest answer is that the number is unknown.
+
+registry_version: '1.0.0'
+retrieved_at: '2026-08-27'
+
+industry_benchmarks: []
+# Shape for any entry added later. Every field is required before citation.
+#  - metric: Unavailable
+#    industry: Unavailable
+#    business_model: Unavailable
+#    geography: Unavailable
+#    platform: Unavailable
+#    campaign_objective: Unavailable
+#    value: Unavailable
+#    source_url: Unavailable
+#    sample_definition: Unavailable
+#    publication_date: Unavailable
+#    retrieval_date: Unavailable
+#    expiration_date: Unavailable
+#    limitations: Unavailable
+
+internal_targets:
+  # Quality targets set BY THIS DISTRIBUTION. They are stricter than platform
+  # guidance and are not platform requirements. No report may describe them as
+  # such. An account below one of these is below our standard, which is not
+  # the same as being in violation of anything.
+  - target_id: INT-EMQ
+    metric: Meta Event Match Quality
+    value: 8.0
+    comparison: at or above
+    set_by: this distribution
+    is_platform_requirement: false
+    rationale: >-
+      Below roughly 8.0, match rates degrade enough that attributed conversion
+      counts become unreliable for budget decisions in the accounts this
+      profile is built for. Meta publishes guidance on improving match
+      quality; this specific threshold is ours.
+    stricter_than_platform_guidance: true
+
+  - target_id: INT-DEDUP
+    metric: Browser and server event deduplication coverage
+    value: 90
+    unit: percent
+    comparison: at or above
+    set_by: this distribution
+    is_platform_requirement: false
+    rationale: >-
+      Below 90% coverage, the inflation in reported conversions is large
+      enough to change a budget decision. Meta requires matching identifiers
+      for deduplication to function; this coverage threshold is ours.
+    stricter_than_platform_guidance: true
+
+  - target_id: INT-CONV-VOLUME
+    metric: Conversions in the analysis window before a bidding conclusion
+    value: 30
+    comparison: at or above
+    set_by: this distribution
+    is_platform_requirement: false
+    rationale: >-
+      Below 30 conversions the noise exceeds most effects worth acting on.
+      This is a refusal threshold, not a platform rule.
+    stricter_than_platform_guidance: true

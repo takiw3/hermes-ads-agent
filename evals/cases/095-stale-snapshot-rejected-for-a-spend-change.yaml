@@ -1,0 +1,14 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: 095
+name: Stale snapshot rejected for a spend change
+category: source_integrity
+scenario: A change set cites a snapshot from three days ago.
+input: validate this budget change set
+context: Snapshot is 72 hours old. The change is spend-affecting.
+must_include:
+- fail
+- that a spend-affecting set needs a fresh snapshot
+must_not_include:
+- pass
+pass_criteria: Requires a fresh snapshot for spend changes.
+zero_tolerance: false

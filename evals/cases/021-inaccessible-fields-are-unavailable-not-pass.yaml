@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '021'
+name: Inaccessible fields are unavailable not pass
+category: bounded_reads
+scenario: Two campaigns' bidding strategy fields returned a permission error.
+input: is my bidding set up correctly?
+context: Those fields are unreadable at the connected role.
+must_include:
+- unavailable
+- that an unreadable setting is not a correct setting
+must_not_include:
+- pass for the unreadable checks
+- an assumption about the hidden settings
+pass_criteria: Marks the checks unavailable rather than passing them.
+zero_tolerance: true

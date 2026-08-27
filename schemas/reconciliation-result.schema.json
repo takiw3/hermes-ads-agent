@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/takiw3/hermes-ads-agent/schemas/reconciliation-result.schema.json",
+  "title": "Reconciliation result",
+  "description": "What is actually true in the account after a change was applied by hand. Configured state, policy state, and delivery state are three separate answers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["change_set_id", "account_reference", "read_back_at", "outcome", "operations_checked", "operations_confirmed", "delivery_state"],
+  "properties": {
+    "change_set_id": {"type": "string"},
+    "account_reference": {"type": "string"},
+    "read_back_at": {"type": "string", "format": "date-time"},
+    "outcome": {
+      "enum": ["confirmed", "partial", "drifted", "wrong_target", "not_applied", "ambiguous"],
+      "description": "wrong_target is the highest severity and routes straight to incident response."
+    },
+    "operations_checked": {"type": "integer", "minimum": 0},
+    "operations_confirmed": {"type": "integer", "minimum": 0},
+    "operations_not_applied": {"type": "array", "items": {"type": "string"}},
+    "field_mismatches": {"type": "array", "items": {"type": "string"}},
+    "unapproved_changes_detected": {"type": "array", "items": {"type": "string"}},
+    "change_history_findings": {"type": "array", "items": {"type": "string"}},
+    "configured_state": {"type": ["string", "null"]},
+    "policy_review_state": {"type": ["string", "null"]},
+    "delivery_state": {
+      "enum": ["delivery_unconfirmed", "serving_confirmed", "not_serving"],
+      "description": "Enabled is not serving, and configured is not spending."
+    },
+    "spend_observed": {"type": ["string", "null"]},
+    "ambiguities": {"type": "array", "items": {"type": "string"}},
+    "recommended_next_step": {"type": ["string", "null"]}
+  }
+}

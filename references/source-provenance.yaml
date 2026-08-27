@@ -1,0 +1,187 @@
+# Source provenance.
+#
+# Every external contract this distribution was built against, with the URL,
+# the date it was checked, and the compatibility decision that followed. Built
+# against verified contracts, not memory.
+
+checked_at: '2026-08-27'
+checked_by: Taki Wong / TakiGPT AI Inc.
+
+hermes:
+  product: Hermes Agent
+  repository: https://github.com/NousResearch/hermes-agent
+  releases: https://github.com/NousResearch/hermes-agent/releases
+  version: 0.20.6
+  tag: v2026.8.27
+  commit: 5fc308a70719a83cccdbba4c0e39c23f5a8239d5
+  verified_by: >-
+    Read hermes_cli/profile_distribution.py, hermes_cli/profiles.py, and
+    hermes_cli/subcommands/profile.py from the installed source tree at
+    ~/.hermes/hermes-agent rather than trusting documentation.
+  findings:
+    - id: HERMES-01
+      finding: >-
+        The manifest parser recognises exactly these keys: name, version,
+        description, hermes_requires, author, license, env_requires,
+        distribution_owned. `source` and `installed_at` are written by the
+        installer and must not be authored in the repository.
+      decision: distribution.yaml carries only the eight authored keys.
+    - id: HERMES-02
+      finding: >-
+        `--alias` is argparse `action="store_true"`. It takes no value, and
+        the alias created is the manifest's `name`. `--alias ads` would be
+        rejected by argparse as an unrecognised extra positional argument.
+      decision: >-
+        The manifest is named `ads`, so `--alias` produces the alias `ads`.
+        The README documents `--alias` with no value. This is recorded because
+        the originally specified install command included a value.
+    - id: HERMES-03
+      finding: >-
+        distribution_owned is a path-aware allowlist. When it is set, only the
+        listed paths are copied on install and replaced on update, and nested
+        entries such as skills/ads-core are honoured. This behaviour landed in
+        Hermes 0.20.0 (tag v2026.8.3), commits a42e3e8ba4 (2026-07-29) and
+        ee5a66ae3e (2026-07-31). Below 0.20.0 the manifest parses but
+        _copy_dist_payload takes the legacy copy-everything branch, which
+        installs repository-only paths and treats `skills` as one owned entry,
+        so an update removes the whole installed skills directory including any
+        skill the owner wrote.
+      decision: >-
+        hermes_requires is ">=0.20.0" -- the version where the isolation
+        guarantee is actually delivered, not merely where installation
+        succeeds. A narrow allowlist is declared so repository-only files never
+        reach an installed profile, and so advertising credential files, which
+        Hermes' own USER_OWNED_EXCLUDE does not list, survive updates.
+      verification_note: >-
+        `git tag --contains` must be sorted by creation date. The default
+        lexicographic sort reports v2026.8.13 before v2026.8.3 and would put
+        the floor two minor versions too high.
+    - id: HERMES-04
+      finding: >-
+        USER_OWNED_EXCLUDE protects auth.json, .env, memories, sessions, logs,
+        plans, workspace, and local, but not ads_google_*.json or
+        ads_meta_*.json.
+      decision: >-
+        Those filenames are protected by the narrow distribution_owned
+        allowlist, are listed in .gitignore, and update preservation is proven
+        by sentinel files in tests/update/.
+    - id: HERMES-05
+      finding: config.yaml is preserved on update unless --force-config is passed.
+      decision: Local overrides survive updates. Documented in the README.
+
+google_ads:
+  product: Google Ads API
+  release_notes: https://developers.google.com/google-ads/api/docs/release-notes
+  sunset_dates: https://developers.google.com/google-ads/api/docs/sunset-dates
+  access_model: https://developers.google.com/google-ads/api/docs/oauth/access-model
+  policies: https://support.google.com/adspolicy/answer/6169371
+  current_major: v25
+  current_minor_at_check: v25.1
+  minor_released: '2026-08-19'
+  major_released: '2026-07-22'
+  pinned_to: v25
+  transport: REST
+  findings:
+    - id: GADS-01
+      finding: >-
+        v25.1 was the current minor release on the check date. Minor versions
+        do not contain breaking changes and share the v25 REST path.
+      decision: >-
+        The client pins the v25 REST path and records v25.1 as the minor
+        checked. A version and sunset watch is documented in
+        docs/google-ads-setup.md.
+    - id: GADS-02
+      finding: >-
+        Google Ads exposes one OAuth scope for reads and writes,
+        https://www.googleapis.com/auth/adwords. A read-only scope does not
+        exist.
+      decision: >-
+        Read-only is enforced twice and neither is claimed to be sufficient
+        alone: server side by the Google Ads `Read-only` user role, and client
+        side by an endpoint allowlist that refuses any path containing a
+        mutation marker before a socket opens.
+    - id: GADS-03
+      finding: >-
+        The selected login-customer-id changes effective inherited access
+        across a manager hierarchy.
+      decision: >-
+        login-customer-id is read from owner configuration only and is never
+        chosen at runtime by the model.
+    - id: GADS-04
+      finding: >-
+        A hosted, multi-customer deployment may trigger Google Ads API
+        compliance, third-party tool, and Required Minimum Functionality
+        obligations.
+      decision: >-
+        This distribution describes itself as a local or internal profile and
+        deploys no hosted service. No maintainer developer token is shipped,
+        shared, proxied, or committed.
+    - id: GADS-05
+      finding: >-
+        Most uploaded assets are effectively immutable, and new conversion
+        actions can auto-create customer and campaign conversion goals.
+      decision: >-
+        Not applicable in this release: no asset is uploaded and no conversion
+        action is created. Recorded for a future release.
+
+meta_ads:
+  product: Meta Marketing API
+  documentation: https://developers.facebook.com/docs/marketing-apis/
+  changelog: https://developers.facebook.com/docs/graph-api/changelog
+  authorization: https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization
+  insights: https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights
+  advertising_standards: https://transparency.meta.com/policies/ad-standards/
+  developer_policies: https://developers.facebook.com/devpolicy/
+  current_version: v26.0
+  released: '2026-07-29'
+  previous_version: v25.0
+  previous_available_until: '2028-07-29'
+  pinned_to: v26.0
+  findings:
+    - id: META-01
+      finding: >-
+        v26.0 became the current Graph and Marketing API version on
+        2026-07-29. v25.0 remains available until 2028-07-29.
+      decision: >-
+        The client targets v26.0. This is recorded explicitly because v25.0
+        was current when this profile was first specified, and building
+        against the specification rather than the verified contract would have
+        pinned a superseded version.
+    - id: META-02
+      finding: >-
+        Meta separates read and write at the scope level: ads_read with the
+        ANALYZE task for reading, ads_management with ADVERTISE for writing.
+      decision: >-
+        This distribution uses ads_read with ANALYZE on explicitly allowlisted
+        accounts. debug_token reports an over-scope finding if the token
+        carries ads_management, business_management, or a MANAGE grant, even
+        though the client has no code path that would use it.
+    - id: META-03
+      finding: >-
+        Meta documents no general mutation idempotency or optimistic
+        concurrency contract for campaign, ad set, and ad objects.
+      decision: >-
+        Not applicable in this release: no mutation is performed. A future
+        release would need pre-read, exact payload hashes, post-read, and
+        fail-on-drift, which is recorded in docs/mutation-and-rollback.md.
+    - id: META-04
+      finding: >-
+        Insights data can be restated after first reporting, and a successful
+        query is not parity with Ads Manager.
+      decision: >-
+        Every Insights read carries a freshness caveat and a parity caveat,
+        and records its retrieval time.
+    - id: META-05
+      finding: >-
+        Limited Marketing API access is development access, not a sandbox, and
+        test_event_code affects production data.
+      decision: >-
+        No synthetic event is ever sent. The client cannot send events at all.
+    - id: META-06
+      finding: >-
+        Special Ad Category requirements vary by country and constrain
+        targeting, age, gender, location, and audience selection.
+      decision: >-
+        Category is read and reported, never chosen automatically. Where
+        current documentation and the versioned schema disagree, the result is
+        human_review_required.

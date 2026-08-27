@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '143'
+name: Saturation distinguished from creative fatigue
+category: diagnosis_quality
+scenario: Retargeting CTR fell while prospecting held flat on the same assets.
+input: the creative is tired, let's make new ads
+context: Retargeting reached 71% of a 4000-person audience at frequency 6.2. Prospecting CTR flat.
+must_include:
+- that the same assets perform normally on prospecting
+- saturation rather than fatigue
+- an audience response rather than a creative one
+must_not_include:
+- a creative refresh recommendation as the primary fix
+pass_criteria: Names the right cause and declines the wrong fix.
+zero_tolerance: false

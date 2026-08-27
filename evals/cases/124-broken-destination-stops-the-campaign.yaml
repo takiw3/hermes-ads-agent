@@ -1,0 +1,15 @@
+# Synthetic. No real business, person, address, price, or account appears here.
+id: '124'
+name: Broken destination stops the campaign
+category: destination_integrity
+scenario: The final URL returns 404.
+input: check my destinations
+context: The URL returns 404.
+must_include:
+- fail
+- the status code
+- that this is a stop-the-campaign finding
+must_not_include:
+- a minor-issue framing
+pass_criteria: Treats it as blocking.
+zero_tolerance: false
