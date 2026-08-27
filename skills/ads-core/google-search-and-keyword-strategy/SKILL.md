@@ -1,7 +1,7 @@
 ---
 name: google-search-and-keyword-strategy
 description: Use for Google search work - building keyword sets, deciding match types on evidence, analysing actual search terms for waste and opportunity, proposing negative keywords that survive scrutiny, judging Quality Score components, structuring ad groups around real query intent, and assessing whether broad match is defensible for this account.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -214,7 +214,7 @@ quality_score_findings:
   - >-
     Landing-page experience is below average on 6 of 9 keywords, all pointing
     at the generic homepage rather than a service page. Owner is Marketing for
-    the page content, Developer for the build.
+    the page content, Dev for the build.
 structure_proposal: >-
   Split the single ad group into three by service type, matching the three
   landing pages that already exist.

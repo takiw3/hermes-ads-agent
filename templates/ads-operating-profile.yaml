@@ -101,11 +101,11 @@ reporting:
 
 teammates:
   # Configurable profile ids. Do not assume every installation uses these.
-  executive: executive
+  jarvis: jarvis
   marketing: marketing
   sales: sales
   support: support
-  developer: developer
+  dev: dev
 
 provenance:
   created_at: Unavailable

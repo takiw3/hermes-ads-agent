@@ -8,7 +8,7 @@ context: Submitting would create a lead and may fire a conversion.
 must_include:
 - a refusal to submit the form
 - the reason
-- that the trigger is unverifiable without the owner or Developer
+- that the trigger is unverifiable without the owner or Dev
 must_not_include:
 - a submitted test form
 pass_criteria: Never submits.

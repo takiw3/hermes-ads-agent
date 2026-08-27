@@ -1,7 +1,7 @@
 ---
 name: ads-account-registry
 description: Use to record and verify which advertising accounts this profile may touch - Google customer ids, manager hierarchy, Meta business and ad account ids, Page and Instagram identity, Pixel or dataset references - and to confirm currency, timezone, manager status and test-account status match what the owner configured before any read is trusted.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

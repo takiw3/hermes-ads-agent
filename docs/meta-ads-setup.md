@@ -118,7 +118,7 @@ Meta's documentation for your app before relying on any tier.
 
 This profile **audits** your Pixel and Conversions API setup. It does not send
 events, create datasets, assign assets, or deploy tracking. Those belong to
-the Developer profile.
+the Dev profile.
 
 `test_event_code` is treated as production-impacting data, not a harmless
 sandbox. No synthetic event is ever sent, and the client cannot send events at

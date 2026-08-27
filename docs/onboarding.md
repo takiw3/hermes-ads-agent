@@ -34,7 +34,7 @@ Full coverage is listed in the `ads-operating-onboarding` skill.
 
 ## What it will not ask twice
 
-Anything the Executive profile or a verified business profile already
+Anything Jarvis or a verified business profile already
 established. If another profile knows your timezone, this one does not ask for
 it.
 

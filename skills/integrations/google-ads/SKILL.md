@@ -1,7 +1,7 @@
 ---
 name: google-ads
 description: Use to check Google Ads connection state, run one bounded read-only GAQL query against an owner-allowlisted customer id, and record the provenance every downstream analysis needs. Handles OAuth status, developer-token access level, login-customer-id verification, role limits, pagination coverage, and truncation reporting. This is the only path to Google Ads data in this profile.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

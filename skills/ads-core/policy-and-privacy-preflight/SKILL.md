@@ -1,7 +1,7 @@
 ---
 name: policy-and-privacy-preflight
 description: Use before any launch or material change to check current platform policy and privacy exposure - regulated and restricted categories, special ad categories, claims and substantiation, personal-attribute language, before-and-after content, destination behaviour, rights and likeness, discrimination and proxy risk, audience data provenance, consent, opt-out and retention - blocking uncertain regulated cases for human review.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

@@ -1,10 +1,10 @@
-# Developer handoff: a tracking fix
+# Dev handoff: a tracking fix
 
 Synthetic.
 
 ```yaml
 handoff_id: ho-2026-08-27-dev-01
-to_profile: developer
+to_profile: dev
 from_profile: ads
 task_id: task-4471
 business_tenant: tenant-a
@@ -38,7 +38,7 @@ data_classification: internal, no customer data
 redaction_check: pass
 sensitive_payload_present: false
 delivery_state: delivered
-next_action_owner: developer
+next_action_owner: dev
 ```
 
 ## The brief that travels with it
@@ -58,5 +58,5 @@ next_action_owner: developer
 ## What is not in this handoff
 
 The 5000-row search-term export that supports the wider audit. It stays local
-and is referenced by snapshot id. Developer can ask for what they need through
+and is referenced by snapshot id. Dev can ask for what they need through
 a direct channel.

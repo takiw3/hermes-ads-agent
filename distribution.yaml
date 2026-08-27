@@ -7,7 +7,7 @@
 # `installed_at` are written by the installer and are deliberately not
 # authored here.
 name: ads
-version: 1.0.0
+version: 1.1.0
 description: >-
   Paid media specialist profile for business owners: Google Ads and Meta Ads
   account audits, wasted-spend diagnosis, campaign architecture and media

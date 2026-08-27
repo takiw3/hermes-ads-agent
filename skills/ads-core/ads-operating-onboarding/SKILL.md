@@ -1,7 +1,7 @@
 ---
 name: ads-operating-onboarding
 description: Use on the first direct conversation, or whenever the business context needed for a media decision is missing, to interview the owner one question at a time about offers, economics, targets, ceilings, accounts, conversion definitions, approvals, and reporting cadence - then summarize, confirm, and only then save the operating profile.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -34,7 +34,7 @@ Installation does not start this. The owner's first direct conversation does.
 
 - A delegated task already carries enough verified context to do the work.
   Do the work; do not force an interview to satisfy a checklist.
-- The Executive profile or a verified business profile already established
+- Jarvis or a verified business profile already established
   the fact. Do not ask again.
 - Only account credentials are missing. That is `ads-account-registry` and
   the setup guides, not this.
@@ -49,13 +49,13 @@ Required:
 Optional:
 
 - An existing partial `local/ads-operating-profile.yaml` to resume.
-- A business profile from the Executive profile.
+- A business profile from Jarvis.
 - Marketing's offer catalog and approved claims.
 
 ## Source handling
 
 Ask only for what is genuinely unknown. Read the operating profile, then any
-business profile the Executive agent published, then Marketing's offer
+business profile Jarvis published, then Marketing's offer
 catalog, before forming a question.
 
 Every saved fact records its source, the date it was confirmed, and who

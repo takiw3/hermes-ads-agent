@@ -1,7 +1,7 @@
 ---
 name: cross-team-ads-handoffs
-description: Use to pass work to the Executive, Marketing, Sales, Customer Support, or Developer profile with the right level of detail and no sensitive payload - producing an opaque-reference handoff that states what is needed, why, what evidence supports it, what is blocked without it, and when it is needed by.
-version: 1.0.0
+description: Use to pass work to Jarvis, Marketing, Sales, Customer Support, or Dev profile with the right level of detail and no sensitive payload - producing an opaque-reference handoff that states what is needed, why, what evidence supports it, what is blocked without it, and when it is needed by.
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -13,8 +13,8 @@ metadata:
 # Cross-team ads handoffs
 
 Most paid-media findings are not fixed by the paid-media function. A duplicate
-tag is Developer's. An unsupported claim is Marketing's. A lead-quality
-question is Sales'. A ceiling decision is the Executive's.
+tag is Dev's. An unsupported claim is Marketing's. A lead-quality
+question is Sales'. A ceiling decision is Jarvis's.
 
 This skill hands them over properly, without leaking anything into a shared
 board.
@@ -34,7 +34,7 @@ board.
 
 ## Ownership map
 
-- **Executive or Chief of Staff** — business priorities, total media budget,
+- **Jarvis, the chief of staff** — business priorities, total media budget,
   platform and campaign spend ceilings, target CAC, CPA, ROAS, MER, margin
   and payback requirements, launch authority, risk acceptance, regulated
   market decisions, exceptions and emergency controls.
@@ -47,7 +47,7 @@ board.
 - **Customer Support** — complaint patterns, customer confusion, expectation
   gaps, refund reasons, customer harm or service problems caused by ad
   messaging.
-- **Developer** — Google tags, Meta Pixel, Conversions API implementation,
+- **Dev** — Google tags, Meta Pixel, Conversions API implementation,
   server-side event code, consent signals, event ids and deduplication,
   product feeds, CRM and platform APIs, landing-page code, technical fixes
   and deployment.
@@ -160,7 +160,7 @@ carries no sensitive payload, and whose delivery state is stated honestly.
 ```yaml
 status: complete
 handoff_id: ho-2026-08-27-dev-01
-to_profile: developer
+to_profile: dev
 from_profile: ads
 task_id: task-4471
 business_tenant: tenant-a
@@ -195,5 +195,5 @@ data_classification: internal, no customer data
 redaction_check: pass
 sensitive_payload_present: false
 delivery_state: delivered
-next_action_owner: developer
+next_action_owner: dev
 ```

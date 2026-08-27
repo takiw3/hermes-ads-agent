@@ -1,7 +1,7 @@
 ---
 name: creative-fatigue-analysis
 description: Use to determine whether running creative has decayed, separating genuine fatigue from audience saturation, seasonality, competition, and measurement change - reading frequency, reach against addressable audience, click-through and conversion-rate trend by asset age, and first-versus-repeat exposure where available.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

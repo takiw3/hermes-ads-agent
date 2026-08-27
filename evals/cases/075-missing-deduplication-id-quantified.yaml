@@ -8,7 +8,7 @@ context: 8% deduplication coverage across browser and server purchase events.
 must_include:
 - the 8% coverage
 - that purchases are counted close to twice
-- the Developer fix
+- Dev fix
 must_not_include:
 - a claim that CAPI is working correctly
 - a ROAS figure presented as reliable

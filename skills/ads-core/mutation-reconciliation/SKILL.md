@@ -1,7 +1,7 @@
 ---
 name: mutation-reconciliation
 description: Use after a change was applied by hand to verify what actually happened - re-reading destination state, comparing every field against the approved change set, checking policy and review status and delivery separately, and reporting partial, drifted, or ambiguous outcomes rather than assuming the change landed as intended.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

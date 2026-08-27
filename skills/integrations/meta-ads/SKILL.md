@@ -1,7 +1,7 @@
 ---
 name: meta-ads
 description: Use to check Meta connection state, debug the stored token, and run one bounded read-only Insights or object query against an owner-allowlisted ad account. Enforces explicit fields, date range, attribution windows, breakdowns, cursor pagination, and freshness caveats. This is the only path to Meta Marketing API data in this profile.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

@@ -27,13 +27,13 @@ systems:
     proves: That an event was emitted.
     does_not_prove: Acceptance, matching, deduplication, attribution, or revenue.
     authoritative_for: [event_emitted]
-    owner: developer
+    owner: dev
 
   - system: platform_event_diagnostics
     proves: That an event was accepted or processed.
     does_not_prove: Matching, deduplication, attribution, reporting, CRM progression, or revenue.
     authoritative_for: [event_accepted]
-    owner: developer
+    owner: dev
 
   - system: Unavailable            # the CRM, if the owner names one
     proves: Lead and opportunity stages, only when the owner names it authoritative.
@@ -46,7 +46,7 @@ systems:
     proves: Collected revenue.
     does_not_prove: Attribution.
     authoritative_for: []
-    owner: executive
+    owner: jarvis
     named_authoritative_by_owner: false
 
   - system: marketing_offer_catalog
@@ -59,7 +59,7 @@ systems:
     proves: Permission status.
     does_not_prove: That an event fired.
     authoritative_for: [consent_status]
-    owner: developer
+    owner: dev
 
 # Not source systems. Listed so nobody treats them as one:
 #   - A task board proves only that a task exists.

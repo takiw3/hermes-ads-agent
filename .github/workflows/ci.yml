@@ -96,3 +96,11 @@ jobs:
 
       - name: Update preservation test
         run: bash tests/update/test_update_preserves_owner_data.sh
+
+      # Loads the real profile_distribution.py out of every supported Hermes
+      # release tag and runs the genuine manifest parser and payload copier
+      # against this repository. Needs a Hermes checkout; without one every
+      # row reports "not run" rather than passing, so this step is green
+      # either way and never fakes a result.
+      - name: Hermes version compatibility matrix
+        run: python3 tests/update/test_version_compatibility.py

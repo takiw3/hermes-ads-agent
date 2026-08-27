@@ -1,7 +1,7 @@
 ---
 name: ads-incident-response
 description: Use when something is actively going wrong - runaway spend, a wrong-account change, a policy suspension, a tracking outage, a broken destination, or leaked data - to establish what is happening, state the fastest real containment the owner can perform themselves, record a timeline, and produce an incident report without pretending this profile can intervene.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -144,7 +144,7 @@ account, and never propose anything that circumvents enforcement, even when
 the enforcement appears mistaken.
 
 Incident reports may contain account identifiers and spend figures. They stay
-local and go to the owner and Executive profile, never into a task-card body.
+local and go to the owner and Jarvis, never into a task-card body.
 
 ## Failure behaviour
 
@@ -209,7 +209,7 @@ timeline:
 cause: Manual entry error during application of change set cs-2026-08-27-meta-budget-03.
 cause_established: false
 routed_to:
-  - executive, for the ceiling decision and whether 300 was right in the first place
+  - jarvis, for the ceiling decision and whether 300 was right in the first place
 prevention:
   - >-
     The validator flags any budget more than 3x its current value. It did flag

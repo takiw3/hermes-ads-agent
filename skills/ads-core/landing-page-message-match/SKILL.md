@@ -1,7 +1,7 @@
 ---
 name: landing-page-message-match
-description: Use to review the destination behind an ad - offer and price consistency, ad-to-page message match, mobile usability, form behaviour, conversion path, trust signals, claims and disclosures, broken links, redirects, tracking parameters, consent behaviour, thank-you page and conversion triggers, accessibility, and policy risk - and to route code fixes to the Developer profile.
-version: 1.0.0
+description: Use to review the destination behind an ad - offer and price consistency, ad-to-page message match, mobile usability, form behaviour, conversion path, trust signals, claims and disclosures, broken links, redirects, tracking parameters, consent behaviour, thank-you page and conversion triggers, accessibility, and policy risk - and to route code fixes to the Dev profile.
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -16,7 +16,7 @@ The ad is half the transaction. The page is the other half, and it is where
 most paid budget is actually lost.
 
 This skill reviews the destination and produces findings. It does not change
-code; the Developer profile owns that.
+code; the Dev profile owns that.
 
 ## When to use
 
@@ -29,7 +29,7 @@ code; the Developer profile owns that.
 ## When not to use
 
 - To write page copy. Marketing owns page messaging.
-- To deploy a fix. Developer owns code and deployment.
+- To deploy a fix. Dev owns code and deployment.
 - To diagnose tracking in general. Use
   `conversion-tracking-and-attribution`; this skill checks the page's part.
 
@@ -100,7 +100,7 @@ accessibility_findings: []
 broken_links: []
 policy_risk: none | possible | likely | human_review_required
 blocking_issues: []
-developer_handoff_required: true | false
+dev_handoff_required: true | false
 ```
 
 ## Permission boundaries
@@ -127,17 +127,17 @@ content, and no configuration, and it never submits a form.
   a stop-the-campaign finding.
 - Price mismatch: `fail`. This is the single most common and most expensive
   message-match failure.
-- Consent banner blocks the conversion tag: `fail`, and route to Developer.
+- Consent banner blocks the conversion tag: `fail`, and route to Dev.
   Report it as a measurement problem, never propose a way around consent.
 - Thank-you page unreachable without submitting: report the conversion
-  trigger as unverifiable rather than absent, and ask the owner or Developer
+  trigger as unverifiable rather than absent, and ask the owner or Dev
   to confirm.
 - Speed measurement unavailable: report as `Unavailable`, not as acceptable.
 
 ## Completion criteria
 
 A findings list where anything that would waste a click is named, with the
-price and message comparison explicit, and code fixes routed to Developer.
+price and message comparison explicit, and code fixes routed to Dev.
 
 ## Example
 
@@ -186,7 +186,7 @@ blocking_issues:
     real conversions is invisible. This is expected behaviour and must not be
     worked around; it is a reason to expect under-reporting, not a bug to fix
     by bypassing consent.
-developer_handoff_required: true
+dev_handoff_required: true
 ```
 
 **Lead line for the owner:** your ad says 149 and your page says 179. Pause

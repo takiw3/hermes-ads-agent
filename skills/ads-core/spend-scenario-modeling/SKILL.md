@@ -1,7 +1,7 @@
 ---
 name: spend-scenario-modeling
 description: Use to model several spending futures side by side with their assumptions made explicit - base, upside and downside cases, the data each depends on, sample-size and conversion-lag requirements, seasonality, confidence, maximum authorized loss, stop conditions and rollback - presenting scenarios as scenarios rather than as forecasts or promises.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -115,7 +115,7 @@ action.
 ## Privacy and policy
 
 Scenarios contain commercial figures and stay between this profile and the
-owner or Executive profile. They do not go into a task-card body.
+owner or Jarvis. They do not go into a task-card body.
 
 ## Failure behaviour
 

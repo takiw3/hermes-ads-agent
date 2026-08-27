@@ -185,7 +185,7 @@ google_ads_checks:
   platform: google_ads
   category: quality_score
   default_severity: high
-  check: Owned jointly by Marketing for content and Developer for build.
+  check: Owned jointly by Marketing for content and Dev for build.
   returns:
   - pass
   - warning

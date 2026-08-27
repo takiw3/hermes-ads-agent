@@ -1,7 +1,7 @@
 ---
 name: campaign-build-preview
 description: Use to turn an approved plan into the exact platform objects that would be created - campaign, ad group or ad set, targeting, budget, bid, creative and ad payloads with every field resolved to a literal value - so the owner can review precisely what would exist before anyone builds it by hand.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

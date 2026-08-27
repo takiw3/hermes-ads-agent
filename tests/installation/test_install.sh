@@ -45,7 +45,7 @@ known = {"name","version","description","hermes_requires","author","license",
          "env_requires","distribution_owned"}
 assert set(m) <= known, f"unknown manifest fields: {set(m) - known}"
 assert m["name"] == "ads", m["name"]
-assert str(m["version"]) == "1.0.0"
+assert str(m["version"]) == "1.1.0"
 assert m["license"] == "MIT"
 assert m["author"] == "Taki Wong / TakiGPT AI Inc."
 assert m["hermes_requires"] == ">=0.20.0", m["hermes_requires"]
@@ -242,7 +242,7 @@ else
     [ "$n" = "0" ]; check $? "no symlinks copied (found $n)"
 
     timeout 60 hermes profile info ads-test >/tmp/ads_info.log 2>&1
-    grep -q "1.0.0" /tmp/ads_info.log; check $? "profile info reports version 1.0.0"
+    grep -q "1.1.0" /tmp/ads_info.log; check $? "profile info reports version 1.1.0"
 
     # The installed integration scripts must run from the installed path and
     # still report not_configured.
@@ -270,7 +270,7 @@ else
   # The published-URL install reaches the network, so it is opt-in.
   if [ "${TEST_PUBLISHED_INSTALL:-0}" = "1" ]; then
     timeout 300 hermes profile install \
-      github.com/takiw3/hermes-ads-agent \
+      https://github.com/takiw3/hermes-ads-agent \
       --name ads-published --alias --yes >/tmp/ads_pub.log 2>&1
     check $? "install from the published GitHub URL" "$(tail -3 /tmp/ads_pub.log 2>/dev/null)"
     PUB="$HERMES_HOME/profiles/ads-published"

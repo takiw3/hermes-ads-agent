@@ -1,7 +1,7 @@
 ---
 name: conversion-tracking-and-attribution
-description: Use to audit whether the numbers can be trusted - event definitions and taxonomy, primary versus observational events, client and server sources, deduplication identifiers, values and currencies, consent requirements, Google tags and conversion actions, Meta Pixel and Conversions API, attribution settings and windows, offline outcomes, and CRM and revenue reconciliation - and to write the repair brief for the Developer profile.
-version: 1.0.0
+description: Use to audit whether the numbers can be trusted - event definitions and taxonomy, primary versus observational events, client and server sources, deduplication identifiers, values and currencies, consent requirements, Google tags and conversion actions, Meta Pixel and Conversions API, attribution settings and windows, offline outcomes, and CRM and revenue reconciliation - and to write the repair brief for the Dev profile.
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -28,7 +28,7 @@ measurement is broken, optimisation makes things worse faster.
 
 ## When not to use
 
-- To implement or change tracking. Developer owns tags, Pixel, Conversions
+- To implement or change tracking. Dev owns tags, Pixel, Conversions
   API, server code, consent signals, and deployment.
 - To send events. This profile sends none.
 - For a page-specific check. Use `landing-page-message-match`.
@@ -81,7 +81,7 @@ the CRM. The gap is the finding.
    timezone.
 9. Compare CRM outcomes to collected revenue.
 10. Quantify the gap and state the most likely explanations in order.
-11. Write the repair brief for Developer, specific enough to act on.
+11. Write the repair brief for Dev, specific enough to act on.
 
 ## Output contract
 
@@ -117,7 +117,7 @@ collected_revenue: Unavailable
 reconciliation_gap: Unavailable
 likely_explanations: []
 measurement_confidence: low | medium | high
-developer_repair_brief: Unavailable
+dev_repair_brief: Unavailable
 approval_required: false
 ```
 
@@ -166,7 +166,7 @@ and are applied by a human.
 ## Completion criteria
 
 A statement of whether the numbers can be trusted, quantified where possible,
-with a repair brief the Developer profile can act on without a follow-up.
+with a repair brief the Dev profile can act on without a follow-up.
 
 ## Example
 
@@ -208,7 +208,7 @@ likely_explanations:
     Less likely: cross-platform overlap inflating the combined view. This does
     not explain the Google-to-CRM ratio on its own.
 measurement_confidence: low
-developer_repair_brief: >-
+dev_repair_brief: >-
   1. Remove the duplicate Google conversion action created 2026-07-14, keeping
   the original. Confirm one fire per submission with the tag assistant on the
   live thank-you page.

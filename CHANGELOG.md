@@ -4,6 +4,40 @@ All notable changes to this distribution. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2026-08-27
+
+### Changed
+
+- **Install command now uses the full `https://` URL.**
+  `hermes profile install https://github.com/takiw3/hermes-ads-agent --alias`.
+  Verified against the published repository; the https form is recorded as the
+  manifest `source:`, so `hermes profile update ads` re-pulls from it
+  correctly.
+- **Team composition names the full six-agent team.** Jarvis (chief of staff,
+  `jarvis`), Marketing (`marketing`), Sales (`sales`), Support (`support`),
+  Dev (`dev`), and Ads (`ads`). The previous generic "Executive or Chief of
+  Staff" and "Developer" labels are replaced throughout the skills, schemas,
+  templates, docs, examples, and eval cases. Teammate ids remain configurable
+  and are read from the operating profile rather than hardcoded.
+
+  The Google Ads API `developer_token` is a different concept and was
+  deliberately left untouched by the rename.
+
+### Added
+
+- **Hermes version compatibility matrix**
+  (`tests/update/test_version_compatibility.py`). Loads the real
+  `profile_distribution.py` out of each release tag and runs the genuine
+  manifest parser and payload copier against this repository. Seven releases
+  pass: 0.20.6, 0.20.5, 0.20.4, 0.20.3, 0.20.2, 0.20.1, and 0.20.0 — the whole
+  0.20.x line. Wired into CI, reporting "not run" rather than passing when no
+  Hermes checkout is present.
+- The matrix also measures the three releases below the floor. 0.19.1, 0.19.0
+  and 0.18.2 each leak all ten repository-only trees into an installed profile
+  and destroy an owner-authored skill namespace on update, which is why the
+  floor stays at 0.20.0. The exclusion is now measured rather than asserted.
+- README gains a supported-versions table and an explanation of the floor.
+
 ## [1.0.0] — 2026-08-27
 
 First release.
@@ -111,4 +145,5 @@ Two findings worth recording, because both would have shipped a defect:
 - No model-backed eval run ships. Eval validation checks the suite is
   well-formed; it does not exercise a model, and reports `not_run`.
 
+[1.1.0]: https://github.com/takiw3/hermes-ads-agent/releases/tag/v1.1.0
 [1.0.0]: https://github.com/takiw3/hermes-ads-agent/releases/tag/v1.0.0

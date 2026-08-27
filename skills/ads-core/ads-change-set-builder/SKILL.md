@@ -1,7 +1,7 @@
 ---
 name: ads-change-set-builder
 description: Use to express any proposed platform modification as a structured change set with before and after values, the evidence and reason for each operation, projected spend effect, reversibility, an explicit rollback operation, dependencies, snapshot and watermark references, spend ceilings, and the approval that would be required to apply it.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

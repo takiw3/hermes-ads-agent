@@ -2,9 +2,22 @@
 
 Who owns what, and how work moves between profiles without leaking anything.
 
+## The team
+
+Six agents. Ads is one of them.
+
+| Agent | Role | Profile id |
+|---|---|---|
+| Jarvis | Chief of staff | `jarvis` |
+| Marketing | Marketing agent | `marketing` |
+| Sales | Sales agent | `sales` |
+| Support | Customer support agent | `support` |
+| Dev | Developer agent | `dev` |
+| Ads | Ads agent | `ads` |
+
 ## Ownership
 
-**Executive or Chief of Staff** — business priorities; total media budget;
+**Jarvis, the chief of staff** — business priorities; total media budget;
 platform and campaign spend ceilings; target CAC, CPA, ROAS, MER, margin and
 payback requirements; launch authority; risk acceptance; regulated-market
 decisions; exceptions and emergency controls.
@@ -17,11 +30,11 @@ content and talent rights.
 won and lost reasons; downstream revenue context; offline sales-result
 definitions.
 
-**Customer Support** — complaint patterns; customer confusion; expectation
+**Support** — complaint patterns; customer confusion; expectation
 gaps; refund reasons; customer harm or service problems caused by ad
 messaging.
 
-**Developer** — Google tags; Meta Pixel; Conversions API implementation;
+**Dev** — Google tags; Meta Pixel; Conversions API implementation;
 server-side event code; consent signals; event ids and deduplication; product
 feeds; CRM and platform APIs; landing-page code; technical fixes and
 deployment.
@@ -34,8 +47,8 @@ previews; reconciliation; paid-media reporting; cross-platform diagnosis.
 ## Configurable teammate ids
 
 Profile ids are read from `local/ads-operating-profile.yaml` under
-`teammates`. Do not assume every installation uses `executive`, `marketing`,
-`sales`, `support`, `developer`. The defaults are those, and the profile says
+`teammates`. Do not assume every installation uses `jarvis`, `marketing`,
+`sales`, `support`, `dev`. The defaults are those, and the profile says
 so when it falls back to them.
 
 ## Incoming task contract

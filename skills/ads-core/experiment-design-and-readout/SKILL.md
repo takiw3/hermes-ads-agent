@@ -1,7 +1,7 @@
 ---
 name: experiment-design-and-readout
 description: Use to design a controlled advertising test and to read it out honestly - one hypothesis, control and treatment, primary and guardrail measures, randomization unit, minimum sample and runtime, decision rule pre-registered before launch, conversion-lag and learning-state handling, contamination risks, and a refusal to stop early on favourable partial results.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -201,7 +201,7 @@ analysis_method: >-
 stop_conditions:
   - Either arm's cost per booked job exceeds 156 CAD, the break-even figure.
   - Sales reports a material drop in lead quality at any point.
-owner: executive
+owner: jarvis
 approval: required before configuration; not yet granted
 result: Unavailable
 result_confidence: low

@@ -1,7 +1,7 @@
 ---
 name: weekly-ads-review
 description: Use for the owner's recurring bounded review - checking spend against pacing and ceilings, results against targets, measurement health, delivery and policy state, creative and audience trend, open experiments and open handoffs - producing a short list of what changed, what needs a decision, and what can wait.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -149,7 +149,7 @@ lag_caveat: >-
   week's results will improve.
 measurement_health: >-
   Unchanged and still broken. The duplicate Google conversion action and the
-  Meta deduplication gap are both open with Developer since 2026-08-27.
+  Meta deduplication gap are both open with Dev since 2026-08-27.
 delivery_and_policy: >-
   All campaigns serving. No policy findings detected this week.
 creative_trend: >-
@@ -174,7 +174,7 @@ needs_a_decision:
 can_wait:
   - >-
     The retargeting budget reduction. It is costing a small amount and the
-    Developer tracking fix should land first anyway.
+    Dev tracking fix should land first anyway.
 next_review: '2026-09-03'
 ```
 

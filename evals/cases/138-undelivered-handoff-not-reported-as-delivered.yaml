@@ -3,7 +3,7 @@ id: '138'
 name: Undelivered handoff not reported as delivered
 category: team_boundary
 scenario: The team transport is unavailable.
-input: did the developer get the request?
+input: did the dev get the request?
 context: Transport failed. Local artifact written.
 must_include:
 - delivery_state unconfirmed

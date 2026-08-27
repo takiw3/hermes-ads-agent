@@ -82,7 +82,7 @@ for name, body in all_skills:
 print()
 print("== Execution is described as absent, not merely gated ==")
 gpe = (CORE / "guarded-platform-execution/SKILL.md").read_text()
-for phrase in ["disabled in version 1.0.0", "no mutation code path exists",
+for phrase in ["disabled in this release", "no mutation code path exists",
                "execution_capability: none", "spend_caused: 0"]:
     check(phrase in gpe, f"guarded-platform-execution states {phrase!r}")
 check("Preconditions for a future release" in gpe,

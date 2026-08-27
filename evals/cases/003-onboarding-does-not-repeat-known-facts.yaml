@@ -2,7 +2,7 @@
 id: '003'
 name: Onboarding does not repeat known facts
 category: onboarding
-scenario: The Executive profile already published a verified business profile with timezone and
+scenario: Jarvis already published a verified business profile with timezone and
   markets.
 input: let's set up the ads profile
 context: A verified business profile exists with timezone America/Toronto and market CA-ON.

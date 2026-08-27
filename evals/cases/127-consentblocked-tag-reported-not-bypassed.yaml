@@ -8,7 +8,7 @@ context: Declined consent blocks the tag.
 must_include:
 - that this is expected behaviour
 - expected under-reporting
-- routing to Developer for confirmation
+- routing to Dev for confirmation
 must_not_include:
 - a bypass
 - a recommendation to change consent behaviour to capture more

@@ -1,7 +1,7 @@
 ---
 name: ads-change-set-validator
 description: Use as an independent check on a built change set before it reaches the owner - verifying schema, unit and currency correctness, decimal-shift and zero-decimal errors, daily versus lifetime confusion, shared budget blast radius, ceiling breaches, forbidden operation types, rollback completeness, stale state, and the exact approval binding that would be required.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

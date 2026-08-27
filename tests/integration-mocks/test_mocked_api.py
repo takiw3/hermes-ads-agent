@@ -89,7 +89,7 @@ req = REQUESTS[-1]
 check(req["method"] == "POST", "searchStream is issued as POST")
 check(req["url"].endswith("/v25/customers/1234567890/googleAds:searchStream"),
       "request targets the pinned v25 searchStream path", req["url"])
-check(req["headers"].get("Developer-token".lower()) == "synthetic-developer-token",
+check(req["headers"].get("developer-token".lower()) == "synthetic-developer-token",
       "developer token is sent as a header")
 check(req["headers"].get("Login-customer-id".lower()) == "9876543210",
       "login-customer-id comes from configuration")

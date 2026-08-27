@@ -68,6 +68,23 @@ hermes:
     - id: HERMES-05
       finding: config.yaml is preserved on update unless --force-config is passed.
       decision: Local overrides survive updates. Documented in the README.
+    - id: HERMES-07
+      finding: >-
+        Seven releases were exercised by loading each tag's own
+        profile_distribution.py and running the genuine manifest parser and
+        payload copier against this repository: 0.20.6 (v2026.8.27), 0.20.5
+        (v2026.8.19), 0.20.4 (v2026.8.18), 0.20.3 (v2026.8.16.2), 0.20.2
+        (v2026.8.16), 0.20.1 (v2026.8.13), and 0.20.0 (v2026.8.3). All seven
+        parse the manifest, admit the declared floor, copy only the declared
+        payload, and preserve every owner-controlled sentinel on update.
+        Measured below the floor, 0.19.1, 0.19.0 and 0.18.2 each leak all ten
+        repository-only trees into the installed profile and destroy an
+        owner-authored skill namespace on update.
+      decision: >-
+        The floor stays ">=0.20.0". It admits 0.20.5 and the five releases
+        below it, which is the full 0.20.x line, and excludes exactly the
+        releases that damage an installation. The exclusion is measured rather
+        than asserted, in tests/update/test_version_compatibility.py.
     - id: HERMES-06
       finding: >-
         Ref pinning is NOT implemented at 0.20.6, despite the
@@ -151,7 +168,7 @@ meta_ads:
   authorization: https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization
   insights: https://developers.facebook.com/documentation/ads-commerce/marketing-api/insights
   advertising_standards: https://transparency.meta.com/policies/ad-standards/
-  developer_policies: https://developers.facebook.com/devpolicy/
+  dev_policies: https://developers.facebook.com/devpolicy/
   current_version: v26.0
   released: '2026-07-29'
   previous_version: v25.0

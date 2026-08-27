@@ -41,12 +41,12 @@ It never spends your money and never changes your accounts.
 **Money and measurement**
 
 - Conversion tracking and attribution audits, with a repair brief for your
-  developer.
+  dev.
 - Budget and bidding analysis, with every figure shown in both your currency
   and the units the API uses.
 - Spend scenarios with a real downside case and stop conditions.
 - Controlled experiment design and honest readouts.
-- Daily, weekly, monthly, campaign, and executive reports.
+- Daily, weekly, monthly, campaign, and jarvis reports.
 - Exact change previews with rollback plans.
 
 It optimises for profitable outcomes: qualified leads, pipeline, contribution
@@ -78,7 +78,7 @@ It also:
 - Never uploads a customer list, never builds an audience from your customer
   data, and never handles a personal identifier.
 - Never sends a Conversions API event and never deploys tracking code. That is
-  your developer's work.
+  your dev's work.
 - Never gives legal advice and never tells you a campaign is compliant. It
   reports risk against a dated, cited rule.
 - Never runs on a schedule. It ships no scheduled job of any kind.
@@ -86,19 +86,29 @@ It also:
 
 ## How it works with your other Hermes profiles
 
-| Profile | Owns |
-|---|---|
-| **Executive / Chief of Staff** | Budget, spend ceilings, targets, launch authority, risk, regulated-market decisions |
-| **Marketing** | Positioning, brand voice, offer truth, exact prices, approved claims, source creative |
-| **Sales** | Lead-quality definitions, pipeline stages, outcomes, downstream revenue |
-| **Customer Support** | Complaint patterns, customer confusion, refund reasons |
-| **Developer** | Tags, Pixel, Conversions API, server-side code, consent, feeds, landing-page code |
-| **Ads** (this one) | Audits, media strategy, structure, keywords, audiences, creative, copy, budgets, experiments, change previews, reconciliation, reporting |
+The full team is six agents. This profile is the sixth.
 
-When a fix belongs to another profile, this one writes the brief and hands it
-over. Teammate profile ids are configurable — it does not assume every
-installation uses the same names. See
-[docs/team-handoffs.md](docs/team-handoffs.md).
+| Agent | Role | Profile id | Owns |
+|---|---|---|---|
+| **Jarvis** | Chief of staff | `jarvis` | Business priorities, total media budget, spend ceilings, target CAC/CPA/ROAS/MER, launch authority, risk acceptance, regulated-market decisions, emergency controls |
+| **Marketing** | Marketing agent | `marketing` | Positioning, brand voice, offer truth, exact prices, approved claims and proof, campaign themes, source creative, landing-page messaging, content and talent rights |
+| **Sales** | Sales agent | `sales` | Lead-quality definitions, pipeline stages, opportunity outcomes, won and lost reasons, downstream revenue, offline sales-result definitions |
+| **Support** | Customer support agent | `support` | Complaint patterns, customer confusion, expectation gaps, refund reasons, customer harm caused by ad messaging |
+| **Dev** | Developer agent | `dev` | Google tags, Meta Pixel, Conversions API, server-side event code, consent signals, event ids and deduplication, product feeds, CRM and platform APIs, landing-page code, deployment |
+| **Ads** | Ads agent (this one) | `ads` | Paid-media audits, media strategy, campaign architecture, keywords, audiences, creative and copy, budget and bidding scenarios, experiments, change previews, reconciliation, reporting |
+
+Jarvis sets the budget and the ceilings. Marketing owns what may be claimed and
+what things cost. Sales says whether the leads were any good. Support hears it
+first when an ad promised something the business does not deliver. Dev owns
+every line of tracking code. Ads owns the media.
+
+When a fix belongs to another agent, this one writes the brief and hands it
+over — it does not reach into their work, and it does not sit on a finding
+because it is not its to fix.
+
+Teammate profile ids are read from your operating profile, not hardcoded. If
+your Jarvis is called something else, change one line and every handoff routes
+correctly. See [docs/team-handoffs.md](docs/team-handoffs.md).
 
 Assign it work from a Kanban board with `--assignee ads`.
 
@@ -107,21 +117,52 @@ Assign it work from a Kanban board with `--assignee ads`.
 One command:
 
 ```bash
-hermes profile install github.com/takiw3/hermes-ads-agent --alias
+hermes profile install https://github.com/takiw3/hermes-ads-agent --alias
 ```
 
 `--alias` takes no value. It is an on/off flag in the Hermes CLI, and the
 alias it creates comes from the profile name in the manifest, which is `ads`.
 So this gives you both the `ads` profile and an `ads` shortcut command.
 
-Requires Hermes 0.20.0 or later. Tested against Hermes 0.20.6, tag
-`v2026.8.27`, commit `5fc308a70719`.
+### Supported Hermes versions
+
+Requires **Hermes 0.20.0 or later**. Seven releases are supported, and each one
+is tested by running *that release's own installer code* against this
+repository — not by assertion:
+
+| Hermes | Tag | Manifest | Install | Update |
+|---|---|---|---|---|
+| 0.20.6 | `v2026.8.27` | parses | clean | preserves |
+| 0.20.5 | `v2026.8.19` | parses | clean | preserves |
+| 0.20.4 | `v2026.8.18` | parses | clean | preserves |
+| 0.20.3 | `v2026.8.16.2` | parses | clean | preserves |
+| 0.20.2 | `v2026.8.16` | parses | clean | preserves |
+| 0.20.1 | `v2026.8.13` | parses | clean | preserves |
+| 0.20.0 | `v2026.8.3` | parses | clean | preserves |
+
+"Clean" means only the declared payload was copied and no repository-only path
+leaked. "Preserves" means an update kept every owner-controlled file, including
+your advertising credentials and any skill you wrote yourself.
+
+Run it yourself: `python3 tests/update/test_version_compatibility.py`.
+
+**Why the floor is 0.20.0 and not lower.** Path-aware `distribution_owned`
+landed in 0.20.0. On 0.19.1 and below, the same test shows Hermes falls back to
+copying everything: all ten repository-only trees land inside your profile, and
+because `skills` is then treated as one owned entry, an update deletes the whole
+installed `skills/` directory — including skills you wrote. Credentials, `.env`,
+`local/`, memories and sessions still survive, but losing your own skills on
+every update is not a trade worth making. The floor sits where the isolation
+guarantee is actually delivered.
+
+Day-to-day testing runs against Hermes 0.20.6, tag `v2026.8.27`, commit
+`5fc308a70719`.
 
 For an automated environment where you already trust this repository, you can
 skip the manifest preview:
 
 ```bash
-hermes profile install github.com/takiw3/hermes-ads-agent --alias --yes
+hermes profile install https://github.com/takiw3/hermes-ads-agent --alias --yes
 ```
 
 Only use `--yes` for a repository you have already reviewed. It is not the
@@ -132,7 +173,7 @@ default for a reason: it skips the step where you see what you are installing.
 Hermes 0.20.6 cannot pin an install to a tag. Its installer documents a
 `#<ref>` suffix, but the code does not implement one — the bare shorthand
 pattern rejects a fragment, and the clone never passes a ref to git. Both
-`github.com/takiw3/hermes-ads-agent#v1.0.0` and the `https://` equivalent
+`https://github.com/takiw3/hermes-ads-agent#v1.0.0` and the `https://` equivalent
 fail.
 
 If you need a pinned install, clone at the tag and install from the directory,
@@ -180,7 +221,7 @@ Nothing is saved until it shows you a plain-language summary and you confirm
 it. It marks which facts are measurements and which are estimates, and says so
 every time it later relies on an estimate.
 
-It will not ask for anything the Executive profile already established, and it
+It will not ask for anything Jarvis already established, and it
 will never store credentials, customer records, audience files, or billing
 information.
 

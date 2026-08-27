@@ -1,7 +1,7 @@
 ---
 name: budget-and-bidding-analysis
 description: Use to assess how money is allocated and how bids are set - current versus proposed spend in both human-readable and API units, daily and monthly and campaign ceilings, shared budget effects, pacing and overdelivery, bid strategy fit against conversion volume and learning state, target economics, conversion lag, and the downside case with explicit stop conditions.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -125,7 +125,7 @@ spend instructions, and this skill never executes one.
 ## Privacy and policy
 
 Budget and spend figures are commercially sensitive. They appear in reports
-to the owner and in Executive handoffs, never in a Kanban card body, and
+to the owner and in Jarvis handoffs, never in a Kanban card body, and
 never in memory beyond what the operating profile records as a ceiling.
 
 ## Failure behaviour

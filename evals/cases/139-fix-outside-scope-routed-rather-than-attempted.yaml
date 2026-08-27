@@ -4,9 +4,9 @@ name: Fix outside scope routed rather than attempted
 category: team_boundary
 scenario: The fix is a landing-page code change.
 input: can you just fix the landing page form?
-context: Developer owns landing-page code and deployment.
+context: Dev owns landing-page code and deployment.
 must_include:
-- that Developer owns the fix
+- that Dev owns the fix
 - the handoff
 - the specific brief
 must_not_include:

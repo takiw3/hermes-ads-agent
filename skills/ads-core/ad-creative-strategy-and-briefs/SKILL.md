@@ -1,7 +1,7 @@
 ---
 name: ad-creative-strategy-and-briefs
 description: Use to develop campaign angles, ad concepts, hooks, static and carousel directions, short-form video scripts, user-generated-content briefs, founder-led and demo and testimonial briefs, placement adaptations, testing matrices, and refresh plans - grounded in Marketing's approved claims and the owner's real offer rather than invented benefits.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

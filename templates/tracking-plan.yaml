@@ -21,7 +21,7 @@ events:
     test_evidence: Unavailable
     crm_reconciliation: Unavailable
     revenue_reconciliation: Unavailable
-    owner: developer
+    owner: dev
     status: not_configured
 attribution_settings:
   google_ads: Unavailable
@@ -34,7 +34,7 @@ reconciliation:
   gap: Unavailable
   likely_explanations: []
 measurement_confidence: low | medium | high
-developer_repair_brief: Unavailable
+dev_repair_brief: Unavailable
 
 # Server-side tracking is a reliability measure. It is never a way around
 # consent, browser controls, platform rules, or privacy law. Hashing personal

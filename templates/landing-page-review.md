@@ -55,6 +55,6 @@ CRM.
 
 ## Blocking issues
 
-## Developer handoff required
+## Dev handoff required
 
-Code changes and deployment belong to the Developer profile.
+Code changes and deployment belong to the Dev profile.

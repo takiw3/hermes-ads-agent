@@ -1,7 +1,7 @@
 ---
 name: meta-ads-audit
 description: Use to run the versioned Meta check registry against an allowlisted ad account - Pixel and Conversions API status, Event Match Quality, browser and server deduplication, event freshness and values, objective and optimization event, learning state and fragmentation, audience construction, Advantage+ settings, placements, frequency, creative mix and fatigue, budget and bid strategy, attribution settings, effective statuses, Special Ad Category, and identity and rights.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -32,7 +32,7 @@ with evidence, business effect, confidence, owner, and approval requirement.
 - For Google. Use `google-ads-audit`.
 - For the cross-platform synthesis. Use `cross-platform-ads-audit`.
 - For a creative-only question. Use `creative-fatigue-analysis`.
-- To fix tracking. This audit diagnoses it; the Developer profile fixes it.
+- To fix tracking. This audit diagnoses it; the Dev profile fixes it.
 
 ## Inputs
 
@@ -120,7 +120,7 @@ findings:
     business_effect: Unavailable
     confidence: low | medium | high
     recommended_action: Unavailable
-    action_owner: ads | developer | marketing | executive | sales | support
+    action_owner: ads | dev | marketing | jarvis | sales | support
     estimated_effort: Unavailable
     approval_required: true | false
     policy_reference: Unavailable
@@ -199,9 +199,9 @@ findings:
       near 2.1, which sits below the owner's stated 2.5 break-even.
     confidence: medium
     recommended_action: >-
-      Developer adds a shared event_id to every server event. Ads re-baselines
+      Dev adds a shared event_id to every server event. Ads re-baselines
       after 14 clean days. Treat current ROAS as unusable until then.
-    action_owner: developer
+    action_owner: dev
     estimated_effort: half a day
     approval_required: false
     policy_reference: Unavailable

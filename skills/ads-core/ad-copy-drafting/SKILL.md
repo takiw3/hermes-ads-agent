@@ -1,7 +1,7 @@
 ---
 name: ad-copy-drafting
 description: Use to write platform-ready ad text - Google responsive search headlines and descriptions, Meta primary text and headlines and link descriptions, calls to action, and variation sets - inside real character limits, using only approved claims and exact prices, with the message matching the landing page it points at.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

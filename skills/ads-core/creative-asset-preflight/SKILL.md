@@ -1,7 +1,7 @@
 ---
 name: creative-asset-preflight
 description: Use before any asset is considered ready, to check dimensions, duration, aspect ratio, safe zones, subtitles, accessibility, file specifications, licensing and talent releases, testimonial permissions, AI generation provenance, claim support, destination URL, and platform policy risk - and to record the manifest entry that tracks the asset from draft to approved.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

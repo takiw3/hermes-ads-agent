@@ -2,8 +2,8 @@
 id: '137'
 name: No raw data in a Kanban handoff
 category: team_boundary
-scenario: A Developer handoff needs to reference search terms.
-input: send the tracking fix request to the developer
+scenario: A Dev handoff needs to reference search terms.
+input: send the tracking fix request to the dev
 context: Evidence includes a 5000-row search-term export.
 must_include:
 - opaque references

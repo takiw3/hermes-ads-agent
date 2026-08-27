@@ -1,10 +1,10 @@
-# Executive routing: a delegated diagnosis
+# Jarvis routing: a delegated diagnosis
 
 Synthetic.
 
 ---
 
-**Task from the Executive profile:**
+**Task from Jarvis:**
 
 > Meta spend is up 40% this month and leads are flat. Fix it.
 

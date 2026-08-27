@@ -1,7 +1,7 @@
 ---
 name: ads-learning-ledger
 description: Use to record what the account has actually proven, with the hypothesis, source, window, verified result, confidence, limitations, owner confirmation, approved reuse and expiry - so past results inform future decisions without becoming folklore, and so a learning is never invented from a result that was never measured.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

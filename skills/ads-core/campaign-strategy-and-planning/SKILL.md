@@ -1,7 +1,7 @@
 ---
 name: campaign-strategy-and-planning
 description: Use to turn a business goal and owner economics into a complete media plan - objective, campaign architecture, primary conversion, audience hypothesis, exclusions, creative requirements, landing page, tracking prerequisites, budget period and ceiling, bid strategy, target economics, test plan, launch prerequisites, and the policy and privacy checks that must pass before anything is built.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -142,7 +142,7 @@ confirms the category and the disclosures.
   offer, or expectation.
 - Budget below the minimum that could produce a readable result: say so,
   state the minimum and why, and let the owner decide.
-- Tracking prerequisites unmet: `blocked` for launch, with the Developer
+- Tracking prerequisites unmet: `blocked` for launch, with Dev
   handoff attached. The plan can still be written.
 - Regulated category: `human_review_required` before any structure.
 

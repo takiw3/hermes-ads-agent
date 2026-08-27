@@ -1,7 +1,7 @@
 ---
 name: ads-source-snapshot
 description: Use to capture a dated, bounded, reproducible extract of platform data before any analysis, recording the query, fields, date range, timezone, currency, attribution setting, pagination coverage, and everything that was inaccessible - so a later finding can be traced back to exactly what was read.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

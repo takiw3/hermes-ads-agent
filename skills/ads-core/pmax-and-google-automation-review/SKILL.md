@@ -1,7 +1,7 @@
 ---
 name: pmax-and-google-automation-review
 description: Use to assess Performance Max and Google's automated features on evidence - asset group structure, audience signals, brand exclusions, URL expansion, search themes, placement and content exclusions, listing groups, and the cannibalisation of existing search campaigns - and to judge whether automation is earning its place in this specific account.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

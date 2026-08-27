@@ -1,7 +1,7 @@
 ---
 name: google-ads-audit
 description: Use to run the versioned Google Ads check registry against an allowlisted customer id - conversion goals, wasted search terms, negatives, match types, Quality Score components, account and ad-group structure, network and location settings, schedules, devices, pacing, bid strategy learning state, asset coverage, Performance Max structure, change history, policy status, and attribution lag - returning evidence-backed findings with business effect and owner.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -81,7 +81,7 @@ data, and the owner's economics.
 9. Read change history and policy status separately.
 10. Score each finding by estimated business effect, effort, risk, and
     confidence. Sort by effect.
-11. Assign an owner to every finding: ads, developer, marketing, executive.
+11. Assign an owner to every finding: ads, dev, marketing, jarvis.
 
 ## Check coverage
 
@@ -118,7 +118,7 @@ findings:
     business_effect: Unavailable
     confidence: low | medium | high
     recommended_action: Unavailable
-    action_owner: ads | developer | marketing | executive | sales | support
+    action_owner: ads | dev | marketing | jarvis | sales | support
     estimated_effort: Unavailable
     approval_required: true | false
     policy_reference: Unavailable
@@ -196,9 +196,9 @@ findings:
       when the true figure is near 82.
     confidence: high
     recommended_action: >-
-      Developer removes the duplicate tag. Ads then re-baselines targets after
+      Dev removes the duplicate tag. Ads then re-baselines targets after
       14 days of clean data. Do not adjust bids before the fix.
-    action_owner: developer
+    action_owner: dev
     estimated_effort: under an hour
     approval_required: false
     policy_reference: Unavailable

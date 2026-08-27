@@ -1,7 +1,7 @@
 ---
 name: meta-campaign-and-audience-strategy
 description: Use to design or review Meta structure - campaign objective and optimization event, budget placement, ad set count against conversion volume and the learning phase, audience construction and exclusions, saturation and frequency, placement selection, and whether Advantage+ features are justified by this account's evidence rather than adopted by default.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:

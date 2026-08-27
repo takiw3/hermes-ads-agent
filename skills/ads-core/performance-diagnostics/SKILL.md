@@ -1,7 +1,7 @@
 ---
 name: performance-diagnostics
 description: Use when results fell or failed to appear and the cause is unknown, to work through the ordered list of candidate explanations - measurement, delivery, auction, audience, creative, offer, landing page, seasonality, competition, capacity - eliminating each against evidence rather than guessing at the most familiar one.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -48,7 +48,7 @@ Required:
 Optional:
 
 - Change history from both platforms.
-- Deployment history from the Developer profile.
+- Deployment history from the Dev profile.
 - Known external events: a promotion ending, a competitor launch, a season.
 
 ## Source handling
@@ -197,9 +197,9 @@ alternative_hypotheses:
     A consent-banner change began blocking the tag for a majority of visitors,
     which would produce the same pattern.
 recommended_next_step: >-
-  Developer confirms whether the conversion tag fires on the current
+  Dev confirms whether the conversion tag fires on the current
   thank-you page, and whether the consent configuration changed on 2026-07-15.
-next_action_owner: developer
+next_action_owner: dev
 what_would_confirm_it: >-
   A tag-firing test on the live thank-you page. If it fires for all visitors,
   the consent hypothesis moves ahead of the deployment one.

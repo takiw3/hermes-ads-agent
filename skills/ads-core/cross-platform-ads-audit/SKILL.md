@@ -1,12 +1,12 @@
 ---
 name: cross-platform-ads-audit
 description: Use to combine completed Google and Meta audits into one synthesis for the business owner - separate per-platform reports plus a joint view that keeps performance risk apart from policy risk, tracking confidence apart from platform results, warns about overlapping conversion counts, and ranks actions by estimated business effect across both platforms.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
   hermes:
-    tags: [synthesis, cross-platform, prioritisation, overlap, executive-view]
+    tags: [synthesis, cross-platform, prioritisation, overlap, jarvis-view]
     related_skills: [google-ads-audit, meta-ads-audit, conversion-tracking-and-attribution, paid-media-reporting, cross-team-ads-handoffs]
 ---
 
@@ -22,7 +22,7 @@ It never merges the numbers. It merges the priorities.
 
 - Both platform audits are complete and the owner needs one answer.
 - Budget is being reallocated between platforms.
-- An executive report is due.
+- An jarvis report is due.
 - The same symptom appears on both platforms and the cause may be shared —
   a broken tag, a changed landing page, a consent banner.
 
@@ -69,7 +69,7 @@ one as the weaker evidence.
 6. Estimate business effect for each action in one currency, naming the
    conversion source and timestamp if a currency conversion was needed.
 7. Rank by effect, then effort, then risk, then confidence.
-8. Assign each action to Executive, Marketing, Sales, Support, Developer, or
+8. Assign each action to Jarvis, Marketing, Sales, Support, Dev, or
    Ads.
 9. Produce the shortest list that would change the owner's month.
 
@@ -158,7 +158,7 @@ shared_causes:
   - >-
     Both platforms show conversion inflation from duplicate event firing. The
     site was migrated on 2026-07-14 and both tags were likely left in place
-    alongside their replacements. One Developer fix probably addresses both.
+    alongside their replacements. One Dev fix probably addresses both.
 measurement_confidence:
   google_ads: low
   meta_ads: low
@@ -174,7 +174,7 @@ conversion_overlap_warning: >-
   figure.
 prioritised_actions:
   - action: >-
-      Developer removes duplicate conversion tags on both platforms, most
+      Dev removes duplicate conversion tags on both platforms, most
       likely one root cause from the July site migration.
     platform: both
     estimated_business_effect: >-
@@ -183,7 +183,7 @@ prioritised_actions:
     effort: half a day
     risk: low
     confidence: high
-    action_owner: developer
+    action_owner: dev
     approval_required: false
   - action: Add three phrase-match negatives to the Google search campaigns.
     platform: google_ads
@@ -202,7 +202,7 @@ data_coverage: >-
 residual_risks:
   - >-
     Both fixes assume the July migration is the shared cause. That is an
-    inference from timing, not a verified fact. The Developer handoff asks for
+    inference from timing, not a verified fact. The Dev handoff asks for
     confirmation before wider changes.
 ```
 

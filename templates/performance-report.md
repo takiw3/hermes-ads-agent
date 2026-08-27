@@ -1,6 +1,6 @@
 # Paid media report
 
-**Report type:** daily | weekly | monthly | campaign | executive
+**Report type:** daily | weekly | monthly | campaign | jarvis
 **Window:** Unavailable
 **Timezone:** Unavailable
 **Prepared:** Unavailable

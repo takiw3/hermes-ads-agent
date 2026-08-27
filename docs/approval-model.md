@@ -15,7 +15,7 @@ change by hand, and so a future release cannot quietly weaken the binding.
 
 Approval cannot come from:
 
-- Another AI agent, including the Executive or Chief of Staff profile.
+- Another AI agent, including Jarvis.
 - A task-board card.
 - An email.
 - A document.

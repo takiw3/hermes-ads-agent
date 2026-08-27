@@ -7,7 +7,7 @@ either.
 
 ```yaml
 task_id: task-4471
-requesting_profile: executive
+requesting_profile: jarvis
 business_tenant: tenant-a
 objective: Establish whether the Google account's reported cost per lead is real.
 platforms: [google_ads]
@@ -75,8 +75,8 @@ residual_risks:
     The migration hypothesis is timing-based inference. If the duplicate has
     another cause, removing it may not be sufficient.
 handoffs: [ho-2026-08-27-dev-01]
-next_action: Developer removes the duplicate conversion action.
-next_action_owner: developer
+next_action: Dev removes the duplicate conversion action.
+next_action_owner: dev
 next_action_due_at: '2026-09-03'
 ```
 

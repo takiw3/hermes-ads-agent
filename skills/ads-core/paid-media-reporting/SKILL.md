@@ -1,12 +1,12 @@
 ---
 name: paid-media-reporting
-description: Use to produce daily, weekly, monthly, campaign, and executive reports where every measure carries its definition, source, account, window, timezone, currency, attribution setting, reporting lag, numerator and denominator, and confidence - and where platform conversions, analytics conversions, qualified leads, opportunities, closed revenue, and collected payments are kept as six separate things.
-version: 1.0.0
+description: Use to produce daily, weekly, monthly, campaign, and jarvis reports where every measure carries its definition, source, account, window, timezone, currency, attribution setting, reporting lag, numerator and denominator, and confidence - and where platform conversions, analytics conversions, qualified leads, opportunities, closed revenue, and collected payments are kept as six separate things.
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
   hermes:
-    tags: [reporting, measures, definitions, executive-summary, cost-separation, confidence]
+    tags: [reporting, measures, definitions, jarvis-summary, cost-separation, confidence]
     related_skills: [ads-source-snapshot, conversion-tracking-and-attribution, cross-platform-ads-audit, budget-and-bidding-analysis, weekly-ads-review]
 ---
 
@@ -20,7 +20,7 @@ trust it. Nothing is rounded into a story.
 ## When to use
 
 - The owner's reporting cadence comes due.
-- An executive summary is needed.
+- An jarvis summary is needed.
 - Reporting on a specific campaign, experiment, or period.
 - Someone needs to compare two periods.
 
@@ -84,7 +84,7 @@ with publication and expiration dates, and are never presented as a target.
 
 ```yaml
 status: complete | partial | blocked
-report_type: daily | weekly | monthly | campaign | executive
+report_type: daily | weekly | monthly | campaign | jarvis
 window: Unavailable
 timezone: Unavailable
 measurement_confidence: low | medium | high
@@ -135,7 +135,7 @@ implies an action, it names the skill that would produce it.
 ## Privacy and policy
 
 Reports contain spend and performance figures and go to the owner and
-Executive profile. They never contain customer records, audience membership,
+Jarvis. They never contain customer records, audience membership,
 identifiers, or a full search-term export.
 
 A report sent outside the business would be an external action and is not

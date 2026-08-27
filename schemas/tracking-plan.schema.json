@@ -23,7 +23,7 @@
     "test_evidence": {"type": ["string", "null"]},
     "crm_reconciliation": {"type": ["string", "null"]},
     "revenue_reconciliation": {"type": ["string", "null"]},
-    "owner": {"enum": ["ads", "developer", "marketing", "sales", "support", "executive"]},
+    "owner": {"enum": ["ads", "dev", "marketing", "sales", "support", "jarvis"]},
     "status": {
       "enum": ["event_emitted", "event_accepted", "deduplication_verified", "platform_conversion_reported", "crm_outcome_confirmed", "revenue_confirmed", "not_configured", "broken", "outcome_unknown"],
       "description": "Acceptance proves nothing about matching, deduplication, attribution, reporting, CRM progression, or revenue."

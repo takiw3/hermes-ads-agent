@@ -1,7 +1,7 @@
 ---
 name: ads-intake-and-routing
 description: Use first on any paid-media task to classify the request, identify which platforms and accounts it touches, establish whether an external platform action is being asked for, check what evidence exists, and route to the smallest set of skills - or return one precise question when a material fact is missing.
-version: 1.0.0
+version: 1.1.0
 author: Taki Wong / TakiGPT AI Inc.
 license: MIT
 metadata:
@@ -148,7 +148,7 @@ request, or one question whose answer changes what happens next.
 
 ## Example
 
-**Task, from the executive profile:** "Meta spend is up 40% this month and
+**Task, from Jarvis (`jarvis`):** "Meta spend is up 40% this month and
 leads are flat. Fix it."
 
 ```yaml
